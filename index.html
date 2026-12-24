@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Radix">
-<link rel="stylesheet" href="fonts/fonts.css?v=8">
+<link rel="stylesheet" href="fonts/fonts.css?v=9">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#161312);--ink:light-dark(#171412,#f5efec);--sub:light-dark(#635955,#b9aba5);--red:light-dark(#c4261d,#ff7a6b);--grid:light-dark(#efaaa3,#713a34);--soft:light-dark(#fdebe8,#2b1d1b);--on:light-dark(#fff,#1d0b08)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -17,6 +17,8 @@
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 main{max-width:560px;margin:auto;padding:12px 16px 110px}
+/* 한 글자를 스크롤 없이 한 화면에: 다른 칸은 제 크기만 쓰고 남는 높이를 큰 글자(.hero)가 모두 가진다 */
+main.one{display:flex;flex-direction:column;gap:clamp(4px,1dvh,10px);min-height:calc(100dvh - 57px - env(safe-area-inset-bottom,0px));padding:4px 14px 6px}
 .k{font-family:RK,"Noto Serif KR","Noto Serif CJK KR",serif}
 .j{font-family:RJ,"Noto Serif JP","Hiragino Mincho ProN",serif}
 h1{font-size:19px;margin:0;line-height:1.3}h2{font-size:17px;margin:28px 0 8px;color:var(--red)}
@@ -31,37 +33,39 @@ button:disabled{opacity:.35}
 .big b{position:relative;font-size:82cqw;line-height:1;font-weight:500}
 .big .s{stroke:var(--ink);stroke-dasharray:none;stroke-width:4.5;fill:none;stroke-linecap:round;stroke-linejoin:round}.s .g{opacity:.13}.s .now{stroke:var(--red)}.s text{font:700 6px "Noto Sans KR",sans-serif;fill:var(--red);stroke:none}
 .run{stroke-dasharray:100 200;animation:run .65s ease-in-out}@keyframes run{from{stroke-dashoffset:101}to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.run{animation:none}}
-.ctl{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}.ctl [aria-pressed=true]{background:var(--red);color:var(--on)}.ctl output{align-self:center;min-width:64px;text-align:center}
-.name{text-align:center;font-size:34px;font-weight:700;line-height:1.25;margin:12px 0 2px}
-.mid{text-align:center}
-.read{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--grid);border-block:2px solid var(--grid);margin-top:16px}
-.read button{background:var(--bg);border-radius:0;text-align:center;padding:12px 6px}
-.read strong{display:block;font-size:25px;line-height:1.35}
-.org{display:flex;gap:16px;align-items:center}
-.org svg{flex:none;width:36%;max-width:170px;fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;background:var(--soft);border-radius:10px}
-.eq{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:4px 0 12px}
-.eq div{text-align:center;line-height:1.3}.eq .k{display:block;font-size:54px;line-height:1.15}
-.eq i{font-style:normal;font-size:26px;color:var(--red)}
+.ctl{display:flex;gap:5px;justify-content:center;margin:0}.ctl button{padding:4px 9px;white-space:nowrap;font-size:16px;min-width:42px;min-height:42px}.ctl [aria-pressed=true]{background:var(--red);color:var(--on)}.ctl output{align-self:center;min-width:46px;font-size:14px;text-align:center}
+.hero{flex:1 1 150px;display:flex;gap:12px}.hero .cell{flex:0 0 58%;container-type:size;display:grid;place-items:center}.hero .big{width:min(100cqw,100cqh);margin:0;cursor:zoom-in}
+.big .z{position:absolute;inset:auto 4px 4px auto;width:18px;height:18px;stroke:var(--red);stroke-dasharray:none;stroke-width:2;fill:none}
+.side{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px}.name{font-size:21px;font-weight:700;line-height:1.25;margin:0}.name .j{color:var(--sub);font-weight:500;white-space:nowrap}
+.side button{display:block;width:100%;text-align:left;padding:5px 8px;line-height:1.25}.side strong{display:block;font-size:18px;line-height:1.3}.side small{font-size:12px;line-height:1.25;display:block}
+.zoom>:not(.hero,.ctl){display:none}.zoom .side{display:none}.zoom .cell{flex:1}.zoom .big{cursor:zoom-out}
+.org{display:flex;gap:10px;align-items:center;font-size:clamp(13px,1.9dvh,16px);line-height:1.45}.org p{margin:0}
+.org svg{flex:none;width:58px;fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;background:var(--soft);border-radius:8px}
+.eq b{font-weight:700;color:var(--red)}.eq .k{font-size:1.45em;line-height:1.1;font-weight:500}
 .file{position:relative;flex:1;display:grid;place-items:center;min-height:44px;border-radius:10px;background:var(--soft);font-weight:500}.file input{position:absolute;inset:0;width:100%;opacity:0;font-size:16px}.file:focus-within{outline:3px solid var(--red)}
-.w{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;background:none;border-radius:0;border-bottom:1px solid var(--grid);padding:10px 0;text-align:left;font-weight:400}
-.w .j{font-size:28px;line-height:1.3;display:block}.w span:last-child{text-align:right}
+.w{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;background:none;border-radius:0;border-top:1px solid var(--grid);padding:4px 0;text-align:left;font-weight:400}
+.w .j{font-size:24px;line-height:1.2;display:block}.w small{font-size:13px;line-height:1.3;display:block}.w>:last-child{text-align:right}
 .w em{font-style:normal;font-weight:700}.c0{color:var(--red)}.c1{color:light-dark(#1a5fb4,#82b8ff)}.c2{color:light-dark(#0b7a4b,#6fd6a3)}.c3{color:light-dark(#8a3fb0,#d9a3f5)}
-.yo{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 4px}.yo span{display:grid;align-content:start;justify-items:center;line-height:1.3;font-size:18px}.yo i{font:400 13px/1.2 sans-serif;color:var(--sub)}
-.yo u{font:400 12px/1.3 sans-serif;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:4px;padding:0 3px;white-space:nowrap}
-summary{padding:10px 0;font-size:15px;color:var(--red);cursor:pointer}details p{font-size:15px}
+.yo{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:1px 3px}.yo span{display:grid;align-content:start;justify-items:center;line-height:1.2;font-size:17px}.yo i{font:400 12px/1.2 sans-serif;color:var(--sub)}
+.yo u{font:400 11px/1.25 sans-serif;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:4px;padding:0 3px;white-space:nowrap}
 .row{display:flex;gap:10px;margin:18px 0}.row button{flex:1}
 nav [aria-current=page]{background:var(--red);color:var(--on)}
+.one .row{margin:0;gap:8px}.one .row button{padding:6px}.one .row .ar{flex:0 0 56px;font-size:24px;line-height:1}.ask .big{width:min(100%,calc(100dvh - 130px))}.ask .big{margin:auto}
+.help dt{font-weight:700;margin-top:10px}.help dd{margin:0}nav #t-help{flex:0 0 48px;font-weight:700}
 .all{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}
 .all button{font-size:33px;padding:4px;line-height:1.4}.all .done{background:var(--red);color:var(--on)}
-nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--grid);padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px))}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--grid);padding:6px 16px calc(6px + env(safe-area-inset-bottom,0px))}
 nav div{max-width:528px;margin:auto;display:flex;gap:8px}nav button{flex:1}
+/* 화면이 길수록 남는 높이를 글자 크기로 돌린다 */
+@media(min-height:720px){.hero .cell{flex-basis:63%}.w{padding:6px 0}.w .j{font-size:28px}.w small{font-size:14px}.yo span{font-size:19px}.yo i{font-size:13px}.yo u{font-size:12px}}
+@media(min-height:780px){.hero{flex-direction:column;gap:8px}.hero .cell{flex:1 1 200px}.side{flex:none;display:grid;grid-template-columns:1fr 1fr}.side .name,.side #msg{grid-column:1/-1;text-align:center}.side .name{font-size:24px}.side button{text-align:center}.side #msg:empty{display:none}}
 </style></head><body>
 <main id="app"></main>
-<nav aria-label="메뉴"><div><button id="t-feed">이어서</button><button id="t-all">전체</button><button id="t-anki">Anki</button></div></nav>
-<script src="data.js?v=8"></script>
-<script src="words.js?v=8"></script>
-<script src="strokes.js?v=8"></script>
-<script src="anki.js?v=8"></script>
+<nav aria-label="메뉴"><div><button id="t-feed">이어서</button><button id="t-all">전체</button><button id="t-anki">Anki</button><button id="t-help" aria-label="도움말">?</button></div></nav>
+<script src="data.js?v=9"></script>
+<script src="words.js?v=9"></script>
+<script src="strokes.js?v=9"></script>
+<script src="anki.js?v=9"></script>
 <script>{
 const $=i=>document.getElementById(i),app=$('app');
 const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -87,38 +91,44 @@ const step=n=>{if(view=='card'){if(list[at+n]){at+=n;show()}return}if(view!='fee
 const grid='<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V100M0 50H100M0 0L100 100M100 0L0 100"/></svg>';
 // 획순: sc = 보여줄 글자(없으면 글자 모드), sn = 그린 획 수
 let sc='',sn=0,tm=0,shown=null,am='';
-const ctlIn=x=>{const b=(c,t)=>`<button data-mode="${c}" aria-pressed="${sc==c}">${t}</button>`;return b('','글자')+b(x.k,x.jp?x.k+' 획순':'획순')+(x.jp?b(x.jp,x.jp+' 획순'):'')+(sc?`<span style="flex-basis:100%"></span><button data-st="-1" ${sn?'':'disabled'}>이전 획</button><output>${sn} / ${V[sc].length}획</output><button data-st="1" ${sn<V[sc].length?'':'disabled'}>다음 획</button><button class="go" data-play>${tm?'멈춤':'재생'}</button>`:'')};
+const ctlIn=x=>{const b=(c,t)=>`<button data-mode="${c}" aria-pressed="${sc==c}">${t}</button>`,o=c=>sc?`<span class="k" aria-label="${c} 획순">${c}</span>`:x.jp?c+' 획순':'획순';return b('','글자')+b(x.k,o(x.k))+(x.jp?b(x.jp,o(x.jp)):'')+(sc?`<button data-st="-1" aria-label="이전 획" ${sn?'':'disabled'}>‹</button><output>${sn}/${V[sc].length}</output><button data-st="1" aria-label="다음 획" ${sn<V[sc].length?'':'disabled'}>›</button><button class="go" data-play>${tm?'멈춤':'재생'}</button>`:'')};
 const face=x=>sc?grid+`<svg class="s" viewBox="0 0 109 109" role="img" aria-label="${sc} 획순, ${V[sc].length}획 중 ${sn}획">${V[sc].map(d=>`<path class="g" d="${d}"/>`).join('')}${V[sc].slice(0,sn).map((d,i)=>{const[a,b]=d.match(/-?[\d.]+/g);return`<path pathLength="100" class="${i==sn-1?'now run':''}" d="${d}"/><text x="${Math.max(1,a-6)}" y="${Math.max(6,b-1)}">${i+1}</text>`}).join('')}</svg>`:grid+`<b class="k">${x.k}</b>`;
-const paint=()=>{const b=$('big'),c=$('ctl');if(!b||!shown)return;b.innerHTML=face(shown);if(c)c.innerHTML=ctlIn(shown)};
+const paint=()=>{const b=$('big'),c=$('ctl');if(!b||!shown)return;b.innerHTML=face(shown)+('zoom'in b.dataset?ZOOM:'');if(c)c.innerHTML=ctlIn(shown)};
 const stop=()=>{clearTimeout(tm);tm=0};
 const tick=()=>{if(sn<V[sc].length){sn++;tm=sn<V[sc].length?setTimeout(tick,850):0}else tm=0;paint()};
 const play=()=>{stop();if(sn>=V[sc].length)sn=0;tick()};
-const big=x=>{if(shown!=x){stop();sc="";sn=0;shown=x}return`<div class="big" id="big">${face(x)}</div>`};
+const ZOOM='<svg class="z" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 2H16V7M7 16H2V11M16 2L11 7M2 16L7 11"/></svg>';
+const big=(x,z)=>{if(shown!=x){stop();sc='';sn=0;shown=x}return`<div class="big" id="big" ${z?'data-zoom role="button" tabindex="0" aria-label="글자 크게 보기"':''}>${face(x)}${z?ZOOM:''}</div>`};
 const say=(t,l,c,r)=>`<button data-say="${t}"><small>${l}</small><strong class="j">${c}</strong><small>${pron(r)}</small></button>`;
 const ctl=x=>`<div class="ctl" id="ctl">${ctlIn(x)}</div>`;
 const tint=n=>`class="c${n}"`;
 const yomi=(w,x)=>`<span class="yo">${yomiHtml(w,x,(a,b,m)=>`<span lang="ja"><bdi>${a}</bdi><i lang="en">${b}</i>${m?`<u lang="ko">${m}</u>`:''}</span>`,tint)}</span>`;
-const detail=x=>`${ctl(x)}<p class="name">${x.n}</p>${x.jp?`<p class="mid">일본에서는 <span class="j" style="font-size:34px">${x.jp}</span></p>`:''}
-<div class="read">${say(x.on,'음독 · 중국에서 온 소리',x.on,x.on)}${x.kun?say(ku(x),'훈독 · 일본 고유의 말',x.kun.split('・').map(k=>k.replace(/\.(.*)/,'<span style="color:var(--red)">$1</span>')).join('・'),x.kun):'<button disabled><small>훈독</small><strong>거의 안 씀</strong></button>'}</div>
-<p class="mid"><small id="msg" role="status">읽기나 단어를 누르면 일본어로 들려줘요</small></p>
-<h2>어떻게 생겨났나</h2>
-${x.parts.length?`<div class="eq">${x.parts.map(([a,b])=>`<div><span class="k">${a}</span><small>${b}</small></div>`).join('<i>+</i>')}<i>=</i><div><span class="k">${x.k}</span><small>${x.n}</small></div></div>`:''}
-<div class="org">${P[x.k]?`<svg viewBox="-8 -8 116 116" role="img" aria-label="${x.n}의 유래를 나타낸 그림"><path d="${P[x.k]}"/></svg>`:''}<div><b>${x.ty} · ${TY[x.ty]}</b><p>${x.st}</p></div></div>
-<h2>이 글자가 든 단어</h2><p><small>빨간색이 <b class="k" style="color:var(--red);font-size:18px">${x.jp&&x.jp!=x.k?x.jp:x.k}</b>의 자리와 소리예요. 다른 글자도 같은 색끼리 짝이에요</small></p><details><summary>길게 · 멈춤 · ん 읽는 법</summary><p><b>길게</b> 앞소리를 한 박 더 끌어요. ō는 ‘오우’가 아니라 ‘오-’, ē는 ‘에이’보다 ‘에-’에 가까워요.</p><p><b>멈춤</b> 작은 っ 자리에서 숨을 막고 한 박 쉬어요.</p><p><b>ㅁ·ㄴ·ㅇ받침</b> ん은 다음 소리를 낼 입 모양을 미리 만들어서 소리가 달라져요.</p><p><b>콧소리</b> ん 뒤가 말끝이거나 모음, s, h, y, w일 때예요. 혀를 대지 않고 코로 울려요. ㄴ과 ㅇ의 중간쯤이에요.</p><p>모두 한 박을 꽉 채워요. きょ처럼 작은 ゃゅょ가 붙은 것은 둘이 합쳐 한 박이에요.</p></details>
-${x.w.map(w=>`<button class="w" data-say="${w.y}"><span><span class="j">${wordHtml(w,x,tint)}</span><small>${eumHtml(w,x,tint)}${w.kr!=w.j?` · 한국 표기 ${krHtml(w,x,tint)}`:''}</small></span><span>${yomi(w,x)}${w.m?`<small>${w.m}</small>`:""}${split(w,x)?"":`<br><small>나눌 수 없이 통째로 읽는 말</small>`}</span></button>`).join('')}`;
-const nav=()=>{for(const v of['feed','all','anki']){const b=$('t-'+v);v==view||(view=='card'&&v=='all')?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}};
-const draw=()=>{nav();if(view=='all'||view=='anki'){stop();shown=null}
+// 글자 하나에 관한 모든 것. 설명글은 여기 두지 않고 도움말(help)에 모은다
+const detail=x=>`<div class="hero"><div class="cell">${big(x,1)}</div><div class="side"><p class="name">${x.n}${x.jp?` <span class="j" aria-label="일본 글자체 ${x.jp}">日 ${x.jp}</span>`:''}</p>
+${say(x.on,'음독',x.on,x.on)}${x.kun?say(ku(x),'훈독',x.kun.split('・').map(k=>k.replace(/\.(.*)/,'<span style="color:var(--red)">$1</span>')).join('・'),x.kun):'<small>훈독은 거의 안 써요</small>'}<small id="msg" role="status"></small></div></div>
+${ctl(x)}
+<div class="org">${P[x.k]?`<svg viewBox="-8 -8 116 116" role="img" aria-label="${x.n}의 유래를 나타낸 그림"><path d="${P[x.k]}"/></svg>`:''}<div><p class="eq"><b>${x.ty}</b> ${x.parts.map(([a,b])=>`<span class="k">${a}</span> ${b}`).join(' + ')}</p><p>${x.st}</p></div></div>
+<div>${x.w.map(w=>`<button class="w" data-say="${w.y}"><span><span class="j">${wordHtml(w,x,tint)}</span><small>${eumHtml(w,x,tint)}${w.kr!=w.j?` ${krHtml(w,x,tint)}`:''}${w.m?` · ${w.m}`:''}</small></span>${yomi(w,x)}</button>`).join('')}</div>`;
+const help=()=>`<h1>도움말</h1><div class="help">
+<h2>화면 쓰는 법</h2><p>큰 글자를 누르면 화면 가득 커지고, 다시 누르면 돌아와요. 전체 목록의 빨간 칸은 익힌 글자예요. 옆으로 밀면 다음 글자로 넘어가요.</p><p>읽기나 단어를 누르면 일본어로 들려줘요. 日 옆의 글자는 일본에서 쓰는 모양이에요.</p>
+<h2>음독과 훈독</h2><dl><dt>음독</dt><dd>중국에서 온 소리예요. 한국 한자음과 닮았어요.</dd><dt>훈독</dt><dd>같은 뜻의 일본 고유어로 읽는 소리예요. 빨간 가나는 한자 뒤에 붙여 쓰는 부분이에요.</dd></dl>
+<h2>단어의 색</h2><p>빨간색이 지금 배우는 글자의 자리와 소리예요. 다른 글자도 같은 색끼리 짝이에요. 今日(きょう)처럼 읽기에 색이 없으면 글자별로 나눌 수 없이 통째로 읽는 말이에요.</p>
+<h2>발음 표시</h2><dl><dt>길게</dt><dd>앞소리를 한 박 더 끌어요. ō는 ‘오우’가 아니라 ‘오-’, ē는 ‘에이’보다 ‘에-’에 가까워요.</dd><dt>멈춤</dt><dd>작은 っ 자리에서 숨을 막고 한 박 쉬어요.</dd><dt>ㅁ·ㄴ·ㅇ받침</dt><dd>ん은 다음 소리를 낼 입 모양을 미리 만들어서 소리가 달라져요.</dd><dt>콧소리</dt><dd>ん 뒤가 말끝이거나 모음, s, h, y, w일 때예요. 혀를 대지 않고 코로 울려요. ㄴ과 ㅇ의 중간쯤이에요.</dd><dt>한 박</dt><dd>위의 소리는 모두 한 박을 꽉 채워요. きょ처럼 작은 ゃゅょ가 붙은 것은 둘이 합쳐 한 박이에요.</dd></dl>
+<h2>글자가 만들어진 방법</h2><dl>${['상형','지사','회의','형성','가차'].map(k=>`<dt>${k}</dt><dd>${TY[k]}</dd>`).join('')}</dl><p>유래 그림은 옛 글자를 베낀 것이 아니라 이해를 돕는 단순한 그림이에요. 전체 목록을 앞에서부터 배우면 뒤 글자의 부품을 미리 알게 돼요.</p>
+<h2>이어서와 복습</h2><p>하던 데서 이어지고, 익힌 글자가 다시 볼 때가 되면 새 글자 사이에 섞여 나와요. 그때는 뜻과 소리, 읽기를 먼저 떠올린 뒤 답을 보세요.</p><p>다시 보는 간격은 1, 2, 4, 7, 15, 30, 60일로 넓혀요. 잊을 듯할 때 애써 떠올려야 기억이 더 오래 남기 때문이에요.</p>
+<h2>Anki로 가져오기</h2><p>1. Anki 탭에서 <b>.apkg</b> 파일을 저장해요. 앞면은 큰 글자, 뒷면은 나머지 내용이에요.</p><p>2. 저장된 파일을 열어 Anki를 골라요. 안 열리면 Anki의 가져오기에서 골라요.</p><p>3. ‘매일 한자’ 덱이 저절로 생기고 카드가 들어가요.</p><p>글자마다 고정된 번호가 있어서 다시 가져와도 새 카드가 생기지 않고, 하던 복습 일정도 그대로예요.</p>
+<h2>기록 백업</h2><p>공부 기록은 이 폰 안에만 있어요. 폰을 바꾸거나 브라우저 데이터를 지우기 전에 전체 탭 맨 아래에서 백업하세요.</p>
+<h2>획순 데이터</h2><p><a href="https://kanjivg.tagaini.net" style="color:inherit">KanjiVG</a>, Ulrich Apel, CC BY-SA 3.0. 일본 기준이라 한국과 순서가 다른 글자가 있어요.</p></div>`;
+const nav=()=>{for(const v of['feed','all','anki','help']){const b=$('t-'+v);v==view||(view=='card'&&v=='all')?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}};
+const draw=()=>{nav();app.className=view=='feed'||view=='card'?'one':'';if(!app.className){stop();shown=null}
  if(view=='feed'||view=='card'){const f=card(),x=f.x,ask=f.r&&!f.done;
-  app.innerHTML=`<div class="top">${view=='card'?`<button data-back>목록으로</button>`:''}<h1>${x.g}</h1>${f.r?'<small>다시 보는 글자</small>':''}</div>
-  ${big(x)}${ask&&!f.open?`<p class="mid">뜻과 소리, 일본어 읽기를 떠올려 보세요</p><div class="row"><button class="go" data-open>답 보기</button></div>`:`${ask?`<div class="row"><button data-ans="0">몰랐어요</button><button class="go" data-ans="1">기억났어요</button></div>`:''}${detail(x)}`}
-  ${f.r?'':`<div class="row">${known(x)?`<button data-undo>익힘 취소</button>`:`<button class="go" data-learn>익혔어요</button>`}</div>`}
-  <div class="row"><button data-go="-1" ${(view=='card'?at:fi)?'':'disabled'}>이전</button><button data-go="1" ${view=='feed'||at<list.length-1?'':'disabled'}>다음</button></div>`}
- else if(view=='anki'){const n=K.filter(known).length;app.innerHTML=`<h1>Anki로 보내기</h1><p>앞면은 큰 글자, 뒷면은 뜻, 일본어 읽기, 획순 애니메이션, 유래, 단어예요.</p>
-<div class="row"><button class="go" data-anki="known" ${n?'':'disabled'}>익힌 ${n}자 저장</button><button data-anki="all">전체 ${K.length}자 저장</button></div><p role="status" id="am">${am}</p>
-<h2>가져오는 방법</h2><p>1. 위 버튼으로 <b>.apkg</b> 파일을 저장해요.</p><p>2. 저장된 파일을 열어 Anki를 골라요. 안 열리면 Anki의 가져오기에서 골라요.</p><p>3. ‘매일 한자’ 덱이 저절로 생기고 카드가 들어가요.</p>
-<h2>같은 글자는 한 장만</h2><p>글자마다 고정된 번호가 있어요. 다시 가져와도 새 카드가 생기지 않고, 하던 복습 일정도 그대로예요.</p>
-<p><small>획순 데이터: <a href="https://kanjivg.tagaini.net" style="color:inherit">KanjiVG</a>, Ulrich Apel, CC BY-SA 3.0. 일본 기준이라 한국과 순서가 다른 글자가 있어요.</small></p>`}
- else app.innerHTML=`<h1>전체 글자</h1><p><small>궁금한 글자부터 눌러 봐도 돼요. 빨간 칸이 익힌 글자예요. 앞에서부터 배우면 뒤 글자의 부품을 미리 알게 돼요. 유래 그림은 옛 글자를 베낀 것이 아니라 이해를 돕는 단순한 그림이에요.</small></p>`+G.map(([g])=>`<h2>${g}</h2><div class="all">${K.filter(x=>x.g==g).map(x=>`<button class="k ${known(x)?'done':''}" data-k="${x.k}" aria-label="${x.k} ${x.n}${known(x)?', 익힘':''}">${x.k}</button>`).join('')}</div>`).join('')+`<h2>기록 백업</h2><p>공부 기록은 이 폰 안에만 있어요. 폰을 바꾸거나 브라우저 데이터를 지우기 전에 백업하세요.</p><div class="row"><button data-backup>백업 저장</button><label class="file">백업 불러오기<input type="file" id="restore" accept=".json,application/json"></label></div><p role="status" id="am">${am}</p>`};
+  const ar=(n,off,l,c)=>`<button class="ar" data-go="${n}" aria-label="${l}" ${off?'disabled':''}>${c}</button>`;
+  if(ask&&!f.open)app.classList.add('ask');
+  app.innerHTML=(ask&&!f.open?big(x):detail(x))+`<div class="row">${ar(-1,!(view=='card'?at:fi),'이전 글자','‹')}${ask?f.open?'<button data-ans="0">몰랐어요</button><button class="go" data-ans="1">기억났어요</button>':'<button class="go" data-open>답 보기</button>':f.r?'':known(x)?'<button data-undo>익힘 취소</button>':'<button class="go" data-learn>익혔어요</button>'}${ar(1,view=='card'&&at==list.length-1,'다음 글자','›')}</div>`}
+ else if(view=='help')app.innerHTML=help();
+ else if(view=='anki'){const n=K.filter(known).length;app.innerHTML=`<h1>Anki로 보내기</h1>
+<div class="row"><button class="go" data-anki="known" ${n?'':'disabled'}>익힌 ${n}자 저장</button><button data-anki="all">전체 ${K.length}자 저장</button></div><p role="status" id="am">${am}</p>`}
+ else app.innerHTML=`<h1>전체 글자</h1>`+G.map(([g])=>`<h2>${g}</h2><div class="all">${K.filter(x=>x.g==g).map(x=>`<button class="k ${known(x)?'done':''}" data-k="${x.k}" aria-label="${x.k} ${x.n}${known(x)?', 익힘':''}">${x.k}</button>`).join('')}</div>`).join('')+`<h2>기록 백업</h2><div class="row"><button data-backup>백업 저장</button><label class="file">백업 불러오기<input type="file" id="restore" accept=".json,application/json"></label></div><p role="status" id="am">${am}</p>`};
 const show=()=>{draw();scrollTo(0,0)};
 const go=step;
 const speak=t=>{const m=$('msg');try{if(!window.speechSynthesis)throw 0;const u=new SpeechSynthesisUtterance(hira(t).replace(/・/g,'、'));u.lang='ja-JP';u.rate=.8;const v=speechSynthesis.getVoices(),j=v.find(a=>/^ja/i.test(a.lang));if(j)u.voice=j;else if(v.length&&m)m.textContent='이 기기에 일본어 음성이 없어 발음이 이상할 수 있어요';u.onerror=e=>{if(m&&!/cancel|interrupt/.test(e.error))m.textContent='여기서는 소리를 낼 수 없어요. 폰 브라우저에서 열어 보세요'};speechSynthesis.cancel();speechSynthesis.speak(u)}catch{if(m)m.textContent='여기서는 소리를 낼 수 없어요. 폰 브라우저에서 열어 보세요'}};
@@ -137,7 +147,8 @@ const restore=async file=>{try{const o=JSON.parse(await file.text());if(!o||type
  for(const[k,b]of Object.entries(o.p)){if(!by[k]||!b||!D.test(b.s)||!D.test(b.d))continue;const a=S.p[k];if(!a||+b.t>a.t){S.p[k]={s:b.s,d:b.d,b:Math.max(0,Math.min(6,+b.b|0)),t:+b.t||0};n++}}
  local();draw();note(n?n+'자의 기록을 불러왔어요.':'이미 최신 기록이에요.')}catch{note('이 파일은 Radix 백업이 아니에요.')}};
 app.addEventListener('change',e=>{if(e.target.id=='restore'&&e.target.files[0])restore(e.target.files[0])});
-app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+app.addEventListener('click',e=>{const b=e.target.closest('button,[data-zoom]');if(!b)return;const d=b.dataset;
+ if('zoom'in d)return app.classList.toggle('zoom');
  if(d.say)speak(d.say);
  else if('mode'in d){stop();sc=d.mode;sn=0;if(sc)play();else paint()}
  else if(d.st){stop();sn=Math.max(0,Math.min(V[sc].length,sn+ +d.st));paint()}
@@ -147,13 +158,12 @@ app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
  else if('learn'in d){save(card().x.k,{s:day(),d:day(1),b:0});view=='feed'||at<list.length-1?go(1):draw()}
  else if('undo'in d){save(card().x.k,{s:'',d:'',b:0});draw()}
  else if('go'in d)go(+d.go);
- else if('back'in d){view='all';show()}
  else if('open'in d){card().open=true;draw()}
  else if('ans'in d){const f=card(),x=f.x,p=S.p[x.k],ok=d.ans=='1',early=p.d>day(),n=!ok?0:early?p.b:Math.min(p.b+1,6);// 때가 안 된 것을 미리 맞힌 것은 간격에 넣지 않는다
   save(x.k,{s:p.s,d:ok&&early?p.d:day(GAP[n]),b:n});f.done=true;go(1)}
  else if(d.k){list=K;at=K.indexOf(by[d.k]);view='card';show()}});
-for(const v of['feed','all','anki'])$('t-'+v).onclick=()=>{view=v;am='';if(v=='anki')ready().catch(()=>{});show()};
-addEventListener('keydown',e=>{if(e.key=='ArrowLeft')go(-1);if(e.key=='ArrowRight')go(1)});
+for(const v of['feed','all','anki','help'])$('t-'+v).onclick=()=>{view=v;am='';if(v=='anki')ready().catch(()=>{});show()};
+addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.id=='big'){e.preventDefault();e.target.click()}if(e.key=='ArrowLeft')go(-1);if(e.key=='ArrowRight')go(1)});
 let sx=null,sy=0;
 app.addEventListener('touchstart',e=>{const o=e.target.closest('.big');sx=o?e.touches[0].clientX:null;sy=e.touches[0].clientY},{passive:true});
 app.addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0],x=t.clientX-sx;if(Math.abs(x)>45&&Math.abs(x)>Math.abs(t.clientY-sy))go(x<0?1:-1);sx=null});
