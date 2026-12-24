@@ -9,10 +9,9 @@
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Radix">
-<link rel="stylesheet" href="fonts/fonts.css?v=14">
+<link rel="stylesheet" href="fonts/fonts.css?v=15">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#161312);--ink:light-dark(#171412,#f5efec);--sub:light-dark(#635955,#b9aba5);--red:light-dark(#c4261d,#ff7a6b);--grid:light-dark(#efaaa3,#713a34);--say:light-dark(#efefef,#2b2928);--line:light-dark(#d9d6d5,#45403e);--on:light-dark(#fff,#1d0b08)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
@@ -30,7 +29,6 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 button:disabled{opacity:.35}
 .go,.done,[aria-pressed=true],nav [aria-current]{box-shadow:none}
 .go{background:var(--red);color:var(--on);font-weight:700}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}
 .big{position:relative;width:min(100%,58vh);aspect-ratio:1;margin:8px auto;border:2px solid var(--red);display:grid;place-items:center;container-type:inline-size;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .big svg{position:absolute;inset:0;width:100%;height:100%;stroke:var(--grid);stroke-dasharray:2 2;stroke-width:.5}
 /* 이 글꼴은 기준선 위 공간이 아래보다 커서 글자가 평균 4.2% 처진다. 그만큼 올려야 안내선 한가운데에 온다 */
@@ -70,10 +68,10 @@ nav div{max-width:528px;margin:auto;display:flex;gap:8px}nav button{flex:1}
 </style></head><body>
 <main id="app"></main>
 <nav aria-label="메뉴"><div><button id="t-feed">이어서</button><button id="t-all">전체</button><button id="t-anki">Anki</button><button id="t-help" aria-label="도움말">?</button></div></nav>
-<script src="data.js?v=14"></script>
-<script src="words.js?v=14"></script>
-<script src="strokes.js?v=14"></script>
-<script src="anki.js?v=14"></script>
+<script src="data.js?v=15"></script>
+<script src="words.js?v=15"></script>
+<script src="strokes.js?v=15"></script>
+<script src="anki.js?v=15"></script>
 <script>{
 const $=i=>document.getElementById(i),app=$('app');
 const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -81,7 +79,9 @@ const GAP=[1,2,4,7,15,30,60],LS='hanja-v1';
 let S={p:{},c:0};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(LS)||'{}'))}catch{}
 delete S.goal;delete S.gt;
-const local=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch{}};
+// Radix와 Daily를 함께 열어 두면 같은 기록을 둘이 쓴다. 저장하기 전에 저장된 기록에서 더 새것을 가져와 합쳐, 서로 지우지 않게 한다
+const sync=()=>{let n=0;try{for(const[k,b]of Object.entries(JSON.parse(localStorage.getItem(LS)||'{}').p||{}))if(!(+S.p[k]?.t>=+b.t)){S.p[k]=b;n++}}catch{}return n};
+const local=()=>{sync();try{localStorage.setItem(LS,JSON.stringify(S))}catch{}};
 const save=(k,v)=>{v={...v,t:Date.now()};S.p[k]=v;local()};
 const known=x=>S.p[x.k]?.s;
 const due=()=>K.filter(x=>known(x)&&S.p[x.k].d<=day());
@@ -120,7 +120,7 @@ ${ctl(x)}
 <div class="org">${P[x.k]?`<svg viewBox="-8 -8 116 116" role="img" aria-label="${x.n}의 유래를 나타낸 그림"><path d="${P[x.k]}"/></svg>`:''}<div><p class="eq"><b>${x.ty}</b> ${x.parts.map(([a,b])=>`<span class="k">${a}</span> ${b}`).join(' + ')}</p>${x.st?`<p>${x.st}</p>`:''}</div></div>
 <div>${x.w.map(w=>`<button class="w" data-say="${w.y}"><span><span class="cj">${wordHtml(w,x,(a,b)=>`<span><span class="j">${a}</span><small>${b}</small></span>`,tint)}${w.kr!=w.j?`<span class="kr"><i class="tag">한국</i><span class="k">${w.kr}</span></span>`:''}</span>${w.m?`<small>${w.m}</small>`:''}</span>${yomi(w,x)}</button>`).join('')}</div>`;
 const help=()=>`<h1>도움말</h1><div class="help">
-<h2>화면 쓰는 법</h2><p>큰 글자를 누르면 화면 가득 커지고, 다시 누르면 돌아와요. 전체 목록의 빨간 칸은 익힌 글자예요. 옆으로 밀면 다음 글자로 넘어가요.</p><p>회색 바탕을 누르면 일본어로 들려줘요. 읽기가 여러 개면 하나씩 따로 들을 수 있어요. 테두리만 있는 단추는 소리가 나지 않아요.</p><p> 단어는 일본 글자체로 적혀 있고, 한국 글자체가 다르면 ‘한국’ 이름표를 붙여 옆에 보여 줘요. 맨 위 큰 글자는 한국 글자체이고, 일본 글자체가 다르면 뜻 옆에 ‘일본’으로 보여 줘요.</p>
+<h2>화면 쓰는 법</h2><p>큰 글자를 누르면 화면 가득 커지고, 다시 누르면 돌아와요. 전체 목록의 빨간 칸은 익힌 글자예요. 옆으로 밀면 다음 글자로 넘어가요.</p><p>회색 바탕을 누르면 일본어로 들려줘요. 읽기가 여러 개면 하나씩 따로 들을 수 있어요. 테두리만 있는 단추는 소리가 나지 않아요.</p><p>단어는 일본 글자체로 적혀 있고, 한국 글자체가 다르면 ‘한국’ 이름표를 붙여 옆에 보여 줘요. 맨 위 큰 글자는 한국 글자체이고, 일본 글자체가 다르면 뜻 옆에 ‘일본’으로 보여 줘요.</p>
 <h2>음독과 훈독</h2><dl><dt>음독</dt><dd>중국에서 온 소리예요. 한국 한자음과 닮았어요.</dd><dt>훈독</dt><dd>같은 뜻의 일본 고유어로 읽는 소리예요. 빨간 가나는 한자 뒤에 붙여 쓰는 부분이에요.</dd></dl>
 <h2>단어의 색</h2><p>빨간색이 지금 배우는 글자의 자리와 소리예요. 다른 글자도 같은 색끼리 짝이에요. 今日(きょう)처럼 읽기에 색이 없으면 글자별로 나눌 수 없이 통째로 읽는 말이에요.</p>
 <h2>발음 표시</h2><dl><dt>길게</dt><dd>앞소리를 한 박 더 끌어요. ō는 ‘오우’가 아니라 ‘오-’, ē는 ‘에이’보다 ‘에-’에 가까워요.</dd><dt>멈춤</dt><dd>작은 っ 자리에서 숨을 막고 한 박 쉬어요.</dd><dt>ㅁ·ㄴ·ㅇ받침</dt><dd>ん은 다음 소리를 낼 입 모양을 미리 만들어서 소리가 달라져요.</dd><dt>콧소리</dt><dd>ん 뒤가 말끝이거나 모음, s, h, y, w일 때예요. 혀를 대지 않고 코로 울려요. ㄴ과 ㅇ의 중간쯤이에요.</dd><dt>한 박</dt><dd>위의 소리는 모두 한 박을 꽉 채워요. きょ처럼 작은 ゃゅょ가 붙은 것은 둘이 합쳐 한 박이에요.</dd><dt>테두리 친 작은 가나</dt><dd>っ, ゃ, ゅ, ょ는 작게 쓰는 글자예요. 크게 쓴 つ, や, ゆ, よ와 소리가 달라서 테두리로 구분했어요.</dd></dl>
@@ -177,6 +177,7 @@ addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.id=='bi
 let sx=null,sy=0;
 app.addEventListener('touchstart',e=>{const o=e.target.closest('.big');sx=o?e.touches[0].clientX:null;sy=e.touches[0].clientY},{passive:true});
 app.addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0],x=t.clientX-sx;if(Math.abs(x)>45&&Math.abs(x)>Math.abs(t.clientY-sy))go(x<0?1:-1);sx=null});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&sync())draw()});
 feed=[pick()];draw();
 navigator.storage?.persist?.().catch(()=>{});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
