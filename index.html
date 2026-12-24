@@ -9,9 +9,9 @@
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Radix">
-<link rel="stylesheet" href="fonts/fonts.css?v=12">
+<link rel="stylesheet" href="fonts/fonts.css?v=13">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#161312);--ink:light-dark(#171412,#f5efec);--sub:light-dark(#635955,#b9aba5);--red:light-dark(#c4261d,#ff7a6b);--grid:light-dark(#efaaa3,#713a34);--soft:light-dark(#fdebe8,#2b1d1b);--on:light-dark(#fff,#1d0b08)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161312);--ink:light-dark(#171412,#f5efec);--sub:light-dark(#635955,#b9aba5);--red:light-dark(#c4261d,#ff7a6b);--grid:light-dark(#efaaa3,#713a34);--say:light-dark(#efefef,#2b2928);--line:light-dark(#d9d6d5,#45403e);--on:light-dark(#fff,#1d0b08)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -23,9 +23,12 @@ main.one{display:flex;flex-direction:column;gap:clamp(4px,1dvh,10px);min-height:
 .j{font-family:RJ,"Noto Serif JP","Hiragino Mincho ProN",serif}
 h1{font-size:19px;margin:0;line-height:1.3}h2{font-size:17px;margin:28px 0 8px;color:var(--red)}
 p{margin:6px 0}small{font-size:14px;color:var(--sub)}
-button{font:inherit;font-weight:500;color:inherit;min-height:44px;border:0;border-radius:10px;background:var(--soft);padding:8px 14px;cursor:pointer}
+button{font:inherit;font-weight:500;color:inherit;min-height:44px;border:0;border-radius:10px;background:none;box-shadow:inset 0 0 0 1px var(--line);padding:8px 14px;cursor:pointer}
+/* 회색 바탕은 누르면 소리가 나는 곳에만 쓴다(영어 앱과 같은 규칙). 다른 단추는 테두리만 */
+[data-say]{background:var(--say);box-shadow:none}[data-say]:active{background:var(--line)}
 button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 button:disabled{opacity:.35}
+.go,.done,[aria-pressed=true],nav [aria-current]{box-shadow:none}
 .go{background:var(--red);color:var(--on);font-weight:700}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}
 .big{position:relative;width:min(100%,58vh);aspect-ratio:1;margin:8px auto;border:2px solid var(--red);display:grid;place-items:center;container-type:inline-size;touch-action:pan-y;user-select:none;-webkit-user-select:none}
@@ -41,17 +44,17 @@ button:disabled{opacity:.35}
 .side button{display:block;width:100%;text-align:left;padding:5px 8px;line-height:1.25}.side strong{display:block;font-size:18px;line-height:1.3}.side small{font-size:12px;line-height:1.25;display:block}
 .zoom>:not(.hero,.ctl){display:none}.zoom .side{display:none}.zoom .cell{flex:1}.zoom .big{cursor:zoom-out}
 .org{display:flex;gap:10px;align-items:center;font-size:clamp(13px,1.9dvh,16px);line-height:1.45}.org p{margin:0}
-.org svg{flex:none;width:58px;fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;background:var(--soft);border-radius:8px}
+.org svg{flex:none;width:58px;fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 .eq b{font-weight:700;color:var(--red)}.eq .k{font-size:1.45em;line-height:1.1;font-weight:500}
-.file{position:relative;flex:1;display:grid;place-items:center;min-height:44px;border-radius:10px;background:var(--soft);font-weight:500}.file input{position:absolute;inset:0;width:100%;opacity:0;font-size:16px}.file:focus-within{outline:3px solid var(--red)}
-.w{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;background:none;border-radius:0;border-top:1px solid var(--grid);padding:4px 0;text-align:left;font-weight:400}
+.file{position:relative;flex:1;display:grid;place-items:center;min-height:44px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);font-weight:500}.file input{position:absolute;inset:0;width:100%;opacity:0;font-size:16px}.file:focus-within{outline:3px solid var(--red)}
+.w{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;margin-top:5px;padding:3px 10px;text-align:left;font-weight:400}
 .w .j{font-size:24px;line-height:1.2;display:block}.w small{font-size:13px;line-height:1.3;display:block}.w>:last-child{text-align:right}
 .w em{font-style:normal;font-weight:700}.c0{color:var(--red)}.c1{color:light-dark(#1a5fb4,#82b8ff)}.c2{color:light-dark(#0b7a4b,#6fd6a3)}.c3{color:light-dark(#8a3fb0,#d9a3f5)}
 .tag{font:400 12px/1.25 sans-serif;color:var(--sub);margin-right:4px;vertical-align:middle;white-space:nowrap}
 .cj{display:flex;gap:2px}.cj>.kr{align-self:center;display:grid;justify-items:center;gap:1px;margin-left:12px;color:var(--sub);font-size:19px;line-height:1.15;white-space:nowrap}.kr .tag{margin:0}.cj>span{text-align:center}
 .sk{display:inline-block;font-size:.8em;line-height:1.05;border:1px solid;border-radius:4px;padding:0 1px;margin:0 1px}
 .yo{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:1px 3px}.yo>span{display:grid;align-content:start;justify-items:center;line-height:1.2;font-size:17px}.yo i{font:400 12px/1.2 sans-serif;color:var(--sub)}
-.yo u{font:400 11px/1.25 sans-serif;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:4px;padding:0 3px;white-space:nowrap}
+.yo u{font:400 11px/1.25 sans-serif;text-decoration:none;color:var(--ink);background:var(--bg);border-radius:4px;padding:0 3px;white-space:nowrap}
 .row{display:flex;gap:10px;margin:18px 0}.row button{flex:1}
 nav [aria-current=page]{background:var(--red);color:var(--on)}
 .one .row{margin:0;gap:8px}.one .row button{padding:6px}.one .row .ar{flex:0 0 56px;font-size:24px;line-height:1}.ask .big{width:min(100%,calc(100dvh - 130px))}.ask .big{margin:auto}
@@ -61,15 +64,15 @@ nav [aria-current=page]{background:var(--red);color:var(--on)}
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--grid);padding:6px 16px calc(6px + env(safe-area-inset-bottom,0px))}
 nav div{max-width:528px;margin:auto;display:flex;gap:8px}nav button{flex:1}
 /* 화면이 길수록 남는 높이를 글자 크기로 돌린다 */
-@media(min-height:720px){.hero .cell{flex-basis:63%}.w{padding:6px 0}.w .j{font-size:28px}.w small{font-size:14px}.yo>span{font-size:19px}.yo i{font-size:13px}.yo u{font-size:12px}}
+@media(min-height:720px){.hero .cell{flex-basis:63%}.w{padding:5px 12px}.w .j{font-size:28px}.w small{font-size:14px}.yo>span{font-size:19px}.yo i{font-size:13px}.yo u{font-size:12px}}
 @media(min-height:780px){.hero{flex-direction:column;gap:8px}.hero .cell{flex:1 1 200px}.side{flex:none;display:grid;grid-template-columns:1fr 1fr}.side .name,.side #msg{grid-column:1/-1;text-align:center}.side .name{font-size:24px}.side .name small{display:inline;margin-right:8px}.side button{text-align:center}.side #msg:empty{display:none}}
 </style></head><body>
 <main id="app"></main>
 <nav aria-label="메뉴"><div><button id="t-feed">이어서</button><button id="t-all">전체</button><button id="t-anki">Anki</button><button id="t-help" aria-label="도움말">?</button></div></nav>
-<script src="data.js?v=12"></script>
-<script src="words.js?v=12"></script>
-<script src="strokes.js?v=12"></script>
-<script src="anki.js?v=12"></script>
+<script src="data.js?v=13"></script>
+<script src="words.js?v=13"></script>
+<script src="strokes.js?v=13"></script>
+<script src="anki.js?v=13"></script>
 <script>{
 const $=i=>document.getElementById(i),app=$('app');
 const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -115,7 +118,7 @@ ${ctl(x)}
 <div class="org">${P[x.k]?`<svg viewBox="-8 -8 116 116" role="img" aria-label="${x.n}의 유래를 나타낸 그림"><path d="${P[x.k]}"/></svg>`:''}<div><p class="eq"><b>${x.ty}</b> ${x.parts.map(([a,b])=>`<span class="k">${a}</span> ${b}`).join(' + ')}</p>${x.st?`<p>${x.st}</p>`:''}</div></div>
 <div>${x.w.map(w=>`<button class="w" data-say="${w.y}"><span><span class="cj">${wordHtml(w,x,(a,b)=>`<span><span class="j">${a}</span><small>${b}</small></span>`,tint)}${w.kr!=w.j?`<span class="kr"><i class="tag">한국</i><span class="k">${w.kr}</span></span>`:''}</span>${w.m?`<small>${w.m}</small>`:''}</span>${yomi(w,x)}</button>`).join('')}</div>`;
 const help=()=>`<h1>도움말</h1><div class="help">
-<h2>화면 쓰는 법</h2><p>큰 글자를 누르면 화면 가득 커지고, 다시 누르면 돌아와요. 전체 목록의 빨간 칸은 익힌 글자예요. 옆으로 밀면 다음 글자로 넘어가요.</p><p>읽기나 단어를 누르면 일본어로 들려줘요. 단어는 일본 글자체로 적혀 있고, 한국 글자체가 다르면 ‘한국’ 이름표를 붙여 옆에 보여 줘요. 맨 위 큰 글자는 한국 글자체이고, 일본 글자체가 다르면 뜻 옆에 ‘일본’으로 보여 줘요.</p>
+<h2>화면 쓰는 법</h2><p>큰 글자를 누르면 화면 가득 커지고, 다시 누르면 돌아와요. 전체 목록의 빨간 칸은 익힌 글자예요. 옆으로 밀면 다음 글자로 넘어가요.</p><p>회색 바탕을 누르면 일본어로 들려줘요. 테두리만 있는 단추는 소리가 나지 않아요.</p><p> 단어는 일본 글자체로 적혀 있고, 한국 글자체가 다르면 ‘한국’ 이름표를 붙여 옆에 보여 줘요. 맨 위 큰 글자는 한국 글자체이고, 일본 글자체가 다르면 뜻 옆에 ‘일본’으로 보여 줘요.</p>
 <h2>음독과 훈독</h2><dl><dt>음독</dt><dd>중국에서 온 소리예요. 한국 한자음과 닮았어요.</dd><dt>훈독</dt><dd>같은 뜻의 일본 고유어로 읽는 소리예요. 빨간 가나는 한자 뒤에 붙여 쓰는 부분이에요.</dd></dl>
 <h2>단어의 색</h2><p>빨간색이 지금 배우는 글자의 자리와 소리예요. 다른 글자도 같은 색끼리 짝이에요. 今日(きょう)처럼 읽기에 색이 없으면 글자별로 나눌 수 없이 통째로 읽는 말이에요.</p>
 <h2>발음 표시</h2><dl><dt>길게</dt><dd>앞소리를 한 박 더 끌어요. ō는 ‘오우’가 아니라 ‘오-’, ē는 ‘에이’보다 ‘에-’에 가까워요.</dd><dt>멈춤</dt><dd>작은 っ 자리에서 숨을 막고 한 박 쉬어요.</dd><dt>ㅁ·ㄴ·ㅇ받침</dt><dd>ん은 다음 소리를 낼 입 모양을 미리 만들어서 소리가 달라져요.</dd><dt>콧소리</dt><dd>ん 뒤가 말끝이거나 모음, s, h, y, w일 때예요. 혀를 대지 않고 코로 울려요. ㄴ과 ㅇ의 중간쯤이에요.</dd><dt>한 박</dt><dd>위의 소리는 모두 한 박을 꽉 채워요. きょ처럼 작은 ゃゅょ가 붙은 것은 둘이 합쳐 한 박이에요.</dd><dt>테두리 친 작은 가나</dt><dd>っ, ゃ, ゅ, ょ는 작게 쓰는 글자예요. 크게 쓴 つ, や, ゆ, よ와 소리가 달라서 테두리로 구분했어요.</dd></dl>
