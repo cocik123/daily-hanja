@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Radix">
-<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="fonts/fonts.css?v=6">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#161312);--ink:light-dark(#171412,#f5efec);--sub:light-dark(#635955,#b9aba5);--red:light-dark(#c4261d,#ff7a6b);--grid:light-dark(#efaaa3,#713a34);--soft:light-dark(#fdebe8,#2b1d1b);--on:light-dark(#fff,#1d0b08)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -57,10 +57,10 @@ nav div{max-width:528px;margin:auto;display:flex;gap:8px}nav button{flex:1}
 </style></head><body>
 <main id="app"></main>
 <nav aria-label="메뉴"><div><button id="t-today">오늘</button><button id="t-review">복습</button><button id="t-all">전체</button><button id="t-anki">Anki</button></div></nav>
-<script src="data.js"></script>
-<script src="words.js"></script>
-<script src="strokes.js"></script>
-<script src="anki.js"></script>
+<script src="data.js?v=6"></script>
+<script src="words.js?v=6"></script>
+<script src="strokes.js?v=6"></script>
+<script src="anki.js?v=6"></script>
 <script>{
 const $=i=>document.getElementById(i),app=$('app');
 const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
