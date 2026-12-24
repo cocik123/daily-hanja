@@ -45,7 +45,7 @@ button:disabled{opacity:.35}
 .file{position:relative;flex:1;display:grid;place-items:center;min-height:44px;border-radius:10px;background:var(--soft);font-weight:500}.file input{position:absolute;inset:0;width:100%;opacity:0;font-size:16px}.file:focus-within{outline:3px solid var(--red)}
 .w{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;background:none;border-radius:0;border-bottom:1px solid var(--grid);padding:10px 0;text-align:left;font-weight:400}
 .w .j{font-size:28px;line-height:1.3;display:block}.w span:last-child{text-align:right}
-.w em{font-style:normal;color:var(--red);font-weight:700}
+.w em{font-style:normal;font-weight:700}.c0{color:var(--red)}.c1{color:light-dark(#1a5fb4,#82b8ff)}.c2{color:light-dark(#0b7a4b,#6fd6a3)}.c3{color:light-dark(#8a3fb0,#d9a3f5)}
 .yo{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 4px}.yo span{display:grid;justify-items:center;line-height:1.3;font-size:18px}.yo i{font:400 13px/1.2 sans-serif;color:var(--sub)}
 .row{display:flex;gap:10px;margin:18px 0}.row button{flex:1}
 .pick{display:flex;gap:6px;align-items:center}.pick button{min-width:44px;padding:4px}.pick input{width:58px;min-height:44px;font:700 18px/1 sans-serif;text-align:center;color:inherit;background:none;border:2px solid var(--grid);border-radius:10px;appearance:textfield;-moz-appearance:textfield}.pick input::-webkit-inner-spin-button{appearance:none}.pick input:focus-visible{outline:3px solid var(--red)}
@@ -86,15 +86,16 @@ const play=()=>{stop();if(sn>=V[sc].length)sn=0;tick()};
 const big=x=>{if(shown!=x){stop();sc="";sn=0;shown=x}return`<div class="big" id="big">${face(x)}</div>`};
 const say=(t,l,c)=>`<button data-say="${t}"><small>${l}</small><strong class="j">${c}</strong><small>${roma(t)}</small></button>`;
 const ctl=x=>`<div class="ctl" id="ctl">${ctlIn(x)}</div>`;
-const yomi=(w,x)=>`<span class="yo">${yomiHtml(w,x,(a,b)=>`<span lang="ja"><bdi>${a}</bdi><i lang="en">${b}</i></span>`)}</span>`;
+const tint=n=>`class="c${n}"`;
+const yomi=(w,x)=>`<span class="yo">${yomiHtml(w,x,(a,b)=>`<span lang="ja"><bdi>${a}</bdi><i lang="en">${b}</i></span>`,tint)}</span>`;
 const detail=x=>`${ctl(x)}<p class="name">${x.n}</p>${x.jp?`<p class="mid">일본에서는 <span class="j" style="font-size:34px">${x.jp}</span></p>`:''}
 <div class="read">${say(x.on,'음독 · 중국에서 온 소리',x.on)}${x.kun?say(ku(x),'훈독 · 일본 고유의 말',x.kun.split('・').map(k=>k.replace(/\.(.*)/,'<span style="color:var(--red)">$1</span>')).join('・')):'<button disabled><small>훈독</small><strong>거의 안 씀</strong></button>'}</div>
 <p class="mid"><small id="msg" role="status">읽기나 단어를 누르면 일본어로 들려줘요</small></p>
 <h2>어떻게 생겨났나</h2>
 ${x.parts.length?`<div class="eq">${x.parts.map(([a,b])=>`<div><span class="k">${a}</span><small>${b}</small></div>`).join('<i>+</i>')}<i>=</i><div><span class="k">${x.k}</span><small>${x.n}</small></div></div>`:''}
 <div class="org">${P[x.k]?`<svg viewBox="-8 -8 116 116" role="img" aria-label="${x.n}의 유래를 나타낸 그림"><path d="${P[x.k]}"/></svg>`:''}<div><b>${x.ty} · ${TY[x.ty]}</b><p>${x.st}</p></div></div>
-<h2>이 글자가 든 단어</h2><p><small>빨간색이 <b class="k" style="color:var(--red);font-size:18px">${x.jp&&x.jp!=x.k?x.jp:x.k}</b>의 자리와 소리예요</small></p>
-${x.w.map(w=>`<button class="w" data-say="${w.y}"><span><span class="j">${wordHtml(w,x)}</span><small>${eumHtml(w,x)}${w.kr!=w.j?` · 한국 표기 ${krHtml(w,x)}`:''}</small></span><span>${yomi(w,x)}${w.m?`<small>${w.m}</small>`:""}${mark(w,x)?"":`<br><small>나눌 수 없이 통째로 읽는 말</small>`}</span></button>`).join('')}`;
+<h2>이 글자가 든 단어</h2><p><small>빨간색이 <b class="k" style="color:var(--red);font-size:18px">${x.jp&&x.jp!=x.k?x.jp:x.k}</b>의 자리와 소리예요. 다른 글자도 같은 색끼리 짝이에요</small></p>
+${x.w.map(w=>`<button class="w" data-say="${w.y}"><span><span class="j">${wordHtml(w,x,tint)}</span><small>${eumHtml(w,x,tint)}${w.kr!=w.j?` · 한국 표기 ${krHtml(w,x,tint)}`:''}</small></span><span>${yomi(w,x)}${w.m?`<small>${w.m}</small>`:""}${split(w,x)?"":`<br><small>나눌 수 없이 통째로 읽는 말</small>`}</span></button>`).join('')}`;
 const nav=()=>{for(const v of['today','review','all','anki']){const b=$('t-'+v);v==view||(view=='card'&&v=='all')?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}const n=due().length;$('t-review').textContent=n?`복습 ${n}`:'복습'};
 const draw=()=>{nav();if(view=='all'||view=='anki'){stop();shown=null}
  if(view=='today'||view=='card'){const x=list[at];

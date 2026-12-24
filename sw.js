@@ -1,6 +1,6 @@
 // 화면, 글자 데이터, 글꼴을 폰에 저장해 두어 인터넷 없이도 열리게 한다.
 // 연결되면 새 파일을 먼저 받고(network-first), 4초 안에 안 오면 저장본을 쓴다(지하철처럼 신호가 약할 때 대비).
-const V = "radix-v4";
+const V = "radix-v5";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png",
   "./data.js", "./words.js", "./strokes.js", "./anki.js", "./fonts/fonts.css", "./fonts/kr1.woff2", "./fonts/kr2.woff2", "./fonts/jp1.woff2", "./fonts/jp2.woff2", "./fonts/jp3.woff2",
   "./vendor/sql-wasm.js", "./vendor/sql-wasm.wasm", "./vendor/jszip.min.js"];

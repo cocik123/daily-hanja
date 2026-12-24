@@ -3,13 +3,14 @@
 const ankiStroke=c=>{const p=V[c];if(!p)return'';const T=.7;
  return `<svg viewBox="0 0 109 109" width="260" height="260" style="max-width:80vw;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round">`+p.map((d,i)=>{const[x,y]=d.match(/-?[\d.]+/g);return `<path d="${d}" stroke-opacity=".15"/><path class="hj" pathLength="100" style="animation-delay:${(i*T).toFixed(1)}s" d="${d}"/><text x="${Math.max(1,x-6)}" y="${Math.max(7,y-1)}" style="font:7px sans-serif;fill:#d33;stroke:none">${i+1}</text>`}).join('')+'</svg>'};
 const ankiFront=x=>`<div style="font-size:150px;line-height:1.2;text-align:center;font-family:'Noto Serif KR','Noto Serif CJK KR',serif">${x.k}</div>`;
-const RED=' style="font-style:normal;font-weight:700;color:#d9382c"';
+// 밝은 화면과 어두운 화면에서 모두 읽히는 중간 밝기 색
+const TINT=n=>`style="font-style:normal;font-weight:700;color:${['#d9382c','#3b82d6','#1f9a63','#a35fd0'][n]}"`;
 const ankiBack=x=>{const li=(a,b)=>b?`<div><small style="opacity:.7">${a}</small> ${b}</div>`:'';
  return `<style>.hj{stroke-dasharray:100 200;animation:hj .6s linear backwards}@keyframes hj{from{stroke-dashoffset:101}to{stroke-dashoffset:0}}</style><div style="text-align:center;font-size:20px;line-height:1.6"><div style="font-size:32px"><b>${x.n}</b></div>`
  +li('음독',`<b lang="ja">${x.on}</b> (${roma(x.on)})`)+(x.kun?li('훈독',`<b lang="ja">${x.kun.replaceAll('.','·').replace('・',', ')}</b> (${roma(ku(x))})`):'')+(x.jp?li('일본 글자체',`<b lang="ja" style="font-size:36px">${x.jp}</b>`):'')
  +ankiStroke(x.k)+(x.parts.length?`<div>${x.parts.map(([a,b])=>`<b>${a}</b> ${b}`).join(' + ')}</div>`:'')
  +`<div style="text-align:left;margin:12px auto;max-width:560px"><b>${x.ty}</b> ${x.st}</div>`
- +x.w.map(w=>`<div style="margin:14px 0"><div lang="ja" style="font-size:30px;line-height:1.3">${wordHtml(w,x,RED)}</div><div>${yomiHtml(w,x,(a,b)=>`<span lang="ja" style="display:inline-block;text-align:center;line-height:1.25;margin:0 2px">${a}<br><span lang="en" style="font:13px/1.2 sans-serif">${b}</span></span>`,RED)}</div><div style="font-size:16px">${eumHtml(w,x,RED)}${w.m?' · '+w.m:''}</div></div>`).join('')+'</div>'};
+ +x.w.map(w=>`<div style="margin:14px 0"><div lang="ja" style="font-size:30px;line-height:1.3">${wordHtml(w,x,TINT)}</div><div>${yomiHtml(w,x,(a,b)=>`<span lang="ja" style="display:inline-block;text-align:center;line-height:1.25;margin:0 2px">${a}<br><span lang="en" style="font:13px/1.2 sans-serif">${b}</span></span>`,TINT)}</div><div style="font-size:16px">${eumHtml(w,x,TINT)}${w.m?' · '+w.m:''}</div></div>`).join('')+'</div>'};
 const ANKI_MODEL = 1798071246226, ANKI_DECK = 1798071246225;
 const ANKI_FIELDS = ["한자", "뒷면"], ANKI_FRONT = "{{한자}}", ANKI_BACK = "{{FrontSide}}<hr id=answer>{{뒷면}}";
 const ANKI_CSS = ".card{font-family:sans-serif;font-size:20px;line-height:1.5;text-align:center;color:black;background-color:white}.nightMode.card,.night_mode.card{color:#eee;background-color:#222}";
