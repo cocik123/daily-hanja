@@ -7,7 +7,7 @@
 - 공부 기록은 폰 안에만 저장됩니다. "전체" 탭에서 백업할 수 있습니다.
 
 ## 파일
-- `index.html` 화면과 동작, `data.js` 한자 자료, `strokes.js` 획순, `anki.js` Anki 덱 만들기, `sw.js` 오프라인 저장
+- `index.html` 화면과 동작, `data.js` 한자 자료, `words.js` 단어 속 글자와 소리 짝짓기, `strokes.js` 획순, `anki.js` Anki 덱 만들기, `sw.js` 오프라인 저장
 
 ## 자료와 사용권
 - 획순(`strokes.js`): [KanjiVG](https://kanjivg.tagaini.net) © Ulrich Apel, CC BY-SA 3.0. SVG에서 획 경로만 뽑아 썼고, 같은 사용권을 따릅니다. 앱 아이콘과 내보낸 Anki 카드의 획순도 여기서 나왔습니다.
