@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Radix">
-<link rel="stylesheet" href="fonts/fonts.css?v=11">
+<link rel="stylesheet" href="fonts/fonts.css?v=12">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#161312);--ink:light-dark(#171412,#f5efec);--sub:light-dark(#635955,#b9aba5);--red:light-dark(#c4261d,#ff7a6b);--grid:light-dark(#efaaa3,#713a34);--soft:light-dark(#fdebe8,#2b1d1b);--on:light-dark(#fff,#1d0b08)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -30,7 +30,8 @@ button:disabled{opacity:.35}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}
 .big{position:relative;width:min(100%,58vh);aspect-ratio:1;margin:8px auto;border:2px solid var(--red);display:grid;place-items:center;container-type:inline-size;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .big svg{position:absolute;inset:0;width:100%;height:100%;stroke:var(--grid);stroke-dasharray:2 2;stroke-width:.5}
-.big b{position:relative;font-size:82cqw;line-height:1;font-weight:500}
+/* 이 글꼴은 기준선 위 공간이 아래보다 커서 글자가 평균 4.2% 처진다. 그만큼 올려야 안내선 한가운데에 온다 */
+.big b{position:relative;top:-.042em;font-size:82cqw;line-height:1;font-weight:500}
 .big .s{stroke:var(--ink);stroke-dasharray:none;stroke-width:4.5;fill:none;stroke-linecap:round;stroke-linejoin:round}.s .g{opacity:.13}.s .now{stroke:var(--red)}.s text{font:700 6px "Noto Sans KR",sans-serif;fill:var(--red);stroke:none}
 .run{stroke-dasharray:100 200;animation:run .65s ease-in-out}@keyframes run{from{stroke-dashoffset:101}to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.run{animation:none}}
 .ctl{display:flex;gap:5px;justify-content:center;margin:0}.ctl button{padding:4px 9px;white-space:nowrap;font-size:16px;min-width:42px;min-height:42px}.ctl [aria-pressed=true]{background:var(--red);color:var(--on)}.ctl output{align-self:center;min-width:46px;font-size:14px;text-align:center}
@@ -65,10 +66,10 @@ nav div{max-width:528px;margin:auto;display:flex;gap:8px}nav button{flex:1}
 </style></head><body>
 <main id="app"></main>
 <nav aria-label="메뉴"><div><button id="t-feed">이어서</button><button id="t-all">전체</button><button id="t-anki">Anki</button><button id="t-help" aria-label="도움말">?</button></div></nav>
-<script src="data.js?v=11"></script>
-<script src="words.js?v=11"></script>
-<script src="strokes.js?v=11"></script>
-<script src="anki.js?v=11"></script>
+<script src="data.js?v=12"></script>
+<script src="words.js?v=12"></script>
+<script src="strokes.js?v=12"></script>
+<script src="anki.js?v=12"></script>
 <script>{
 const $=i=>document.getElementById(i),app=$('app');
 const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
