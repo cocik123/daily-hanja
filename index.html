@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Radix">
-<link rel="stylesheet" href="fonts/fonts.css?v=7">
+<link rel="stylesheet" href="fonts/fonts.css?v=8">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#161312);--ink:light-dark(#171412,#f5efec);--sub:light-dark(#635955,#b9aba5);--red:light-dark(#c4261d,#ff7a6b);--grid:light-dark(#efaaa3,#713a34);--soft:light-dark(#fdebe8,#2b1d1b);--on:light-dark(#fff,#1d0b08)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -50,32 +50,40 @@ button:disabled{opacity:.35}
 .yo u{font:400 12px/1.3 sans-serif;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:4px;padding:0 3px;white-space:nowrap}
 summary{padding:10px 0;font-size:15px;color:var(--red);cursor:pointer}details p{font-size:15px}
 .row{display:flex;gap:10px;margin:18px 0}.row button{flex:1}
-.pick{display:flex;gap:6px;align-items:center}.pick button{min-width:44px;padding:4px}.pick input{width:58px;min-height:44px;font:700 18px/1 sans-serif;text-align:center;color:inherit;background:none;border:2px solid var(--grid);border-radius:10px;appearance:textfield;-moz-appearance:textfield}.pick input::-webkit-inner-spin-button{appearance:none}.pick input:focus-visible{outline:3px solid var(--red)}
-.strip{display:flex;gap:4px;overflow-x:auto;margin:6px 0;position:relative}.strip button{flex:none;width:44px;padding:0;font-size:26px;line-height:1}.strip .done{color:var(--red)}.strip [aria-current]{background:var(--red);color:var(--on)}nav [aria-current=page]{background:var(--red);color:var(--on)}
+nav [aria-current=page]{background:var(--red);color:var(--on)}
 .all{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}
 .all button{font-size:33px;padding:4px;line-height:1.4}.all .done{background:var(--red);color:var(--on)}
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--grid);padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px))}
 nav div{max-width:528px;margin:auto;display:flex;gap:8px}nav button{flex:1}
 </style></head><body>
 <main id="app"></main>
-<nav aria-label="메뉴"><div><button id="t-today">오늘</button><button id="t-review">복습</button><button id="t-all">전체</button><button id="t-anki">Anki</button></div></nav>
-<script src="data.js?v=7"></script>
-<script src="words.js?v=7"></script>
-<script src="strokes.js?v=7"></script>
-<script src="anki.js?v=7"></script>
+<nav aria-label="메뉴"><div><button id="t-feed">이어서</button><button id="t-all">전체</button><button id="t-anki">Anki</button></div></nav>
+<script src="data.js?v=8"></script>
+<script src="words.js?v=8"></script>
+<script src="strokes.js?v=8"></script>
+<script src="anki.js?v=8"></script>
 <script>{
 const $=i=>document.getElementById(i),app=$('app');
 const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const GAP=[1,2,4,7,15,30,60],LS='hanja-v1';
-let S={p:{},goal:3,gt:0};
+let S={p:{},c:0};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(LS)||'{}'))}catch{}
+delete S.goal;delete S.gt;
 const local=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch{}};
 const save=(k,v)=>{v={...v,t:Date.now()};S.p[k]=v;local()};
 const known=x=>S.p[x.k]?.s;
 const due=()=>K.filter(x=>known(x)&&S.p[x.k].d<=day());
-const doneToday=()=>K.filter(x=>known(x)==day());
-let view='today',list=[],at=0,from='today',open=false;
-const mkToday=()=>{const d=doneToday();list=[...d,...K.filter(x=>!known(x)).slice(0,Math.max(0,S.goal-d.length))];at=Math.min(d.length,Math.max(0,list.length-1))};
+let view='feed',list=[],at=0;
+// 이어 보기: 하루 몫 없이 하던 데서 이어 간다. feed는 이번에 연 뒤 지나온 카드다. r=다시 보는 카드, open=답을 봤는지, done=대답했는지.
+// 새 카드 두 장마다 다시 볼 카드를 하나 섞는다. S.c를 저장해 두어서 한 번에 한 장씩만 봐도 복습이 빠지지 않는다.
+let feed=[],fi=0;
+const pick=()=>{const seen=new Set(feed.map(f=>f.x)),old=q=>q.sort((a,b)=>S.p[a.k].t-S.p[b.k].t)[0];
+ const d=old(due().filter(x=>!seen.has(x))),n=K.find(x=>!known(x)&&!seen.has(x));
+ if(d&&(S.c>=2||!n))return{x:d,r:true};if(n)return{x:n,r:false};
+ const k=K.filter(known),o=old(k.filter(x=>!seen.has(x)))||old(k.filter(x=>x!=feed.at(-1)?.x));return o?{x:o,r:true}:null};
+const card=()=>view=='card'?{x:list[at],r:false}:feed[fi]||{};
+const step=n=>{if(view=='card'){if(list[at+n]){at+=n;show()}return}if(view!='feed'||fi+n<0)return;
+ if(fi+n==feed.length){S.c=feed[fi]?.r?0:(S.c||0)+1;local();const f=pick();if(!f)return;feed.push(f)}fi+=n;show()};
 const grid='<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V100M0 50H100M0 0L100 100M100 0L0 100"/></svg>';
 // 획순: sc = 보여줄 글자(없으면 글자 모드), sn = 그린 획 수
 let sc='',sn=0,tm=0,shown=null,am='';
@@ -98,30 +106,21 @@ ${x.parts.length?`<div class="eq">${x.parts.map(([a,b])=>`<div><span class="k">$
 <div class="org">${P[x.k]?`<svg viewBox="-8 -8 116 116" role="img" aria-label="${x.n}의 유래를 나타낸 그림"><path d="${P[x.k]}"/></svg>`:''}<div><b>${x.ty} · ${TY[x.ty]}</b><p>${x.st}</p></div></div>
 <h2>이 글자가 든 단어</h2><p><small>빨간색이 <b class="k" style="color:var(--red);font-size:18px">${x.jp&&x.jp!=x.k?x.jp:x.k}</b>의 자리와 소리예요. 다른 글자도 같은 색끼리 짝이에요</small></p><details><summary>길게 · 멈춤 · ん 읽는 법</summary><p><b>길게</b> 앞소리를 한 박 더 끌어요. ō는 ‘오우’가 아니라 ‘오-’, ē는 ‘에이’보다 ‘에-’에 가까워요.</p><p><b>멈춤</b> 작은 っ 자리에서 숨을 막고 한 박 쉬어요.</p><p><b>ㅁ·ㄴ·ㅇ받침</b> ん은 다음 소리를 낼 입 모양을 미리 만들어서 소리가 달라져요.</p><p><b>콧소리</b> ん 뒤가 말끝이거나 모음, s, h, y, w일 때예요. 혀를 대지 않고 코로 울려요. ㄴ과 ㅇ의 중간쯤이에요.</p><p>모두 한 박을 꽉 채워요. きょ처럼 작은 ゃゅょ가 붙은 것은 둘이 합쳐 한 박이에요.</p></details>
 ${x.w.map(w=>`<button class="w" data-say="${w.y}"><span><span class="j">${wordHtml(w,x,tint)}</span><small>${eumHtml(w,x,tint)}${w.kr!=w.j?` · 한국 표기 ${krHtml(w,x,tint)}`:''}</small></span><span>${yomi(w,x)}${w.m?`<small>${w.m}</small>`:""}${split(w,x)?"":`<br><small>나눌 수 없이 통째로 읽는 말</small>`}</span></button>`).join('')}`;
-const nav=()=>{for(const v of['today','review','all','anki']){const b=$('t-'+v);v==view||(view=='card'&&v=='all')?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}const n=due().length;$('t-review').textContent=n?`복습 ${n}`:'복습'};
+const nav=()=>{for(const v of['feed','all','anki']){const b=$('t-'+v);v==view||(view=='card'&&v=='all')?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}};
 const draw=()=>{nav();if(view=='all'||view=='anki'){stop();shown=null}
- if(view=='today'||view=='card'){const x=list[at];
-  const fin=view=='today'&&doneToday().length>=S.goal;
-  if(!x){app.innerHTML=`<h1>모두 배웠어요</h1><p>${K.length}자를 전부 익혔어요. 이제 복습으로 오래 기억하세요.</p>`;return}
-  app.innerHTML=`<div class="top">${view=='card'?`<button data-back>목록으로</button><h1>${x.g}</h1>`:`<h1>오늘 ${at+1}/${list.length}</h1><div class="pick" role="group" aria-label="하루에 배울 글자 수"><small>하루</small><button data-goal="-1" aria-label="줄이기">−</button><input id="goal" type="number" inputmode="numeric" min="1" max="${K.length}" value="${S.goal}" aria-label="하루 글자 수"><button data-goal="1" aria-label="늘리기">+</button></div>`}</div>${view=='today'&&list.length>1?`<div class="strip" id="strip">${list.map((y,i)=>`<button class="k ${known(y)?'done':''}" data-at="${i}" ${i==at?'aria-current="true"':''} aria-label="${y.k} ${y.n}">${y.k}</button>`).join('')}</div>`:''}
-  ${big(x)}${detail(x)}
-  <div class="row">${known(x)?`<button data-undo>익힘 취소</button>`:`<button class="go" data-learn>익혔어요</button>`}</div>
-  ${fin?`<p class="mid">오늘 몫을 다 했어요. 내일 복습에서 다시 만나요.</p><div class="row"><button data-more>더 배우기</button></div>`:''}
-  <div class="row"><button data-go="-1" ${at?'':'disabled'}>이전</button><button data-go="1" ${at<list.length-1?'':'disabled'}>다음</button></div>`}
- else if(view=='review'){const q=due(),x=q[0];
-  if(!x){const nx=K.filter(known).map(y=>S.p[y.k].d).sort()[0];app.innerHTML=`<h1>지금 복습할 글자가 없어요</h1><p>${nx?`다음 복습은 ${+nx.slice(5,7)}월 ${+nx.slice(8)}일이에요.`:'‘오늘’에서 글자를 익히면 다음 날 여기에 나와요.'}</p><p>복습은 1, 2, 4, 7, 15, 30, 60일로 간격을 넓혀요. 잊을 듯할 때 애써 떠올려야 기억이 더 오래 남기 때문이에요.</p>`;return}
-  app.innerHTML=`<div class="top"><h1>복습 · ${q.length}자 남음</h1></div>${big(x)}${open?`<div class="row"><button data-ans="0">몰랐어요</button><button class="go" data-ans="1">기억났어요</button></div>`+detail(x):`<p class="mid">뜻과 소리, 일본어 읽기를 떠올려 보세요</p><div class="row"><button class="go" data-open>답 보기</button></div>`}`}
+ if(view=='feed'||view=='card'){const f=card(),x=f.x,ask=f.r&&!f.done;
+  app.innerHTML=`<div class="top">${view=='card'?`<button data-back>목록으로</button>`:''}<h1>${x.g}</h1>${f.r?'<small>다시 보는 글자</small>':''}</div>
+  ${big(x)}${ask&&!f.open?`<p class="mid">뜻과 소리, 일본어 읽기를 떠올려 보세요</p><div class="row"><button class="go" data-open>답 보기</button></div>`:`${ask?`<div class="row"><button data-ans="0">몰랐어요</button><button class="go" data-ans="1">기억났어요</button></div>`:''}${detail(x)}`}
+  ${f.r?'':`<div class="row">${known(x)?`<button data-undo>익힘 취소</button>`:`<button class="go" data-learn>익혔어요</button>`}</div>`}
+  <div class="row"><button data-go="-1" ${(view=='card'?at:fi)?'':'disabled'}>이전</button><button data-go="1" ${view=='feed'||at<list.length-1?'':'disabled'}>다음</button></div>`}
  else if(view=='anki'){const n=K.filter(known).length;app.innerHTML=`<h1>Anki로 보내기</h1><p>앞면은 큰 글자, 뒷면은 뜻, 일본어 읽기, 획순 애니메이션, 유래, 단어예요.</p>
 <div class="row"><button class="go" data-anki="known" ${n?'':'disabled'}>익힌 ${n}자 저장</button><button data-anki="all">전체 ${K.length}자 저장</button></div><p role="status" id="am">${am}</p>
 <h2>가져오는 방법</h2><p>1. 위 버튼으로 <b>.apkg</b> 파일을 저장해요.</p><p>2. 저장된 파일을 열어 Anki를 골라요. 안 열리면 Anki의 가져오기에서 골라요.</p><p>3. ‘매일 한자’ 덱이 저절로 생기고 카드가 들어가요.</p>
 <h2>같은 글자는 한 장만</h2><p>글자마다 고정된 번호가 있어요. 다시 가져와도 새 카드가 생기지 않고, 하던 복습 일정도 그대로예요.</p>
 <p><small>획순 데이터: <a href="https://kanjivg.tagaini.net" style="color:inherit">KanjiVG</a>, Ulrich Apel, CC BY-SA 3.0. 일본 기준이라 한국과 순서가 다른 글자가 있어요.</small></p>`}
- else app.innerHTML=`<h1>전체 ${K.length}자 중 ${K.filter(known).length}자 익힘</h1><p><small>빨간 칸이 익힌 글자예요. 앞에서부터 배우면 뒤 글자의 부품을 미리 알게 돼요. 유래 그림은 옛 글자를 베낀 것이 아니라 이해를 돕는 단순한 그림이에요.</small></p>`+G.map(([g])=>`<h2>${g}</h2><div class="all">${K.filter(x=>x.g==g).map(x=>`<button class="k ${known(x)?'done':''}" data-k="${x.k}" aria-label="${x.k} ${x.n}${known(x)?', 익힘':''}">${x.k}</button>`).join('')}</div>`).join('')+`<h2>기록 백업</h2><p>공부 기록은 이 폰 안에만 있어요. 폰을 바꾸거나 브라우저 데이터를 지우기 전에 백업하세요.</p><div class="row"><button data-backup>백업 저장</button><label class="file">백업 불러오기<input type="file" id="restore" accept=".json,application/json"></label></div><p role="status" id="am">${am}</p>`};
-// 하루 글자 수: 5까지는 1씩, 그 위는 5씩 움직이고, 숫자를 직접 적어도 된다
-const okGoal=n=>Number.isFinite(n)?Math.max(1,Math.min(K.length,Math.round(n))):3;
-const setGoal=n=>{S.goal=okGoal(n);S.gt=Date.now();local();mkToday();show()};
-const show=()=>{draw();const p=$('strip'),q=p?.querySelector('[aria-current]');if(q)p.scrollLeft=q.offsetLeft-p.clientWidth/2+22;scrollTo(0,0)};
-const go=n=>{if((view=='today'||view=='card')&&list[at+n]){at+=n;show()}};
+ else app.innerHTML=`<h1>전체 글자</h1><p><small>궁금한 글자부터 눌러 봐도 돼요. 빨간 칸이 익힌 글자예요. 앞에서부터 배우면 뒤 글자의 부품을 미리 알게 돼요. 유래 그림은 옛 글자를 베낀 것이 아니라 이해를 돕는 단순한 그림이에요.</small></p>`+G.map(([g])=>`<h2>${g}</h2><div class="all">${K.filter(x=>x.g==g).map(x=>`<button class="k ${known(x)?'done':''}" data-k="${x.k}" aria-label="${x.k} ${x.n}${known(x)?', 익힘':''}">${x.k}</button>`).join('')}</div>`).join('')+`<h2>기록 백업</h2><p>공부 기록은 이 폰 안에만 있어요. 폰을 바꾸거나 브라우저 데이터를 지우기 전에 백업하세요.</p><div class="row"><button data-backup>백업 저장</button><label class="file">백업 불러오기<input type="file" id="restore" accept=".json,application/json"></label></div><p role="status" id="am">${am}</p>`};
+const show=()=>{draw();scrollTo(0,0)};
+const go=step;
 const speak=t=>{const m=$('msg');try{if(!window.speechSynthesis)throw 0;const u=new SpeechSynthesisUtterance(hira(t).replace(/・/g,'、'));u.lang='ja-JP';u.rate=.8;const v=speechSynthesis.getVoices(),j=v.find(a=>/^ja/i.test(a.lang));if(j)u.voice=j;else if(v.length&&m)m.textContent='이 기기에 일본어 음성이 없어 발음이 이상할 수 있어요';u.onerror=e=>{if(m&&!/cancel|interrupt/.test(e.error))m.textContent='여기서는 소리를 낼 수 없어요. 폰 브라우저에서 열어 보세요'};speechSynthesis.cancel();speechSynthesis.speak(u)}catch{if(m)m.textContent='여기서는 소리를 낼 수 없어요. 폰 브라우저에서 열어 보세요'}};
 // 파일 내보내기: 아이폰은 공유 창, 나머지는 바로 내려받기
 const saveFile=async(name,data,type)=>{const file=new File([data],name,{type});
@@ -136,32 +135,29 @@ const saveAnki=async xs=>{try{note('만드는 중이에요…');const d=await ma
 const D=/^(\d{4}-\d\d-\d\d)?$/;
 const restore=async file=>{try{const o=JSON.parse(await file.text());if(!o||typeof o.p!='object'||!o.p)throw 0;let n=0;
  for(const[k,b]of Object.entries(o.p)){if(!by[k]||!b||!D.test(b.s)||!D.test(b.d))continue;const a=S.p[k];if(!a||+b.t>a.t){S.p[k]={s:b.s,d:b.d,b:Math.max(0,Math.min(6,+b.b|0)),t:+b.t||0};n++}}
- if(o.goal)S.goal=okGoal(+o.goal);local();draw();note(n?n+'자의 기록을 불러왔어요.':'이미 최신 기록이에요.')}catch{note('이 파일은 Radix 백업이 아니에요.')}};
-app.addEventListener('change',e=>{if(e.target.id=='goal')return setGoal(e.target.value?+e.target.value:S.goal);if(e.target.id=='restore'&&e.target.files[0])restore(e.target.files[0])});
+ local();draw();note(n?n+'자의 기록을 불러왔어요.':'이미 최신 기록이에요.')}catch{note('이 파일은 Radix 백업이 아니에요.')}};
+app.addEventListener('change',e=>{if(e.target.id=='restore'&&e.target.files[0])restore(e.target.files[0])});
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.say)speak(d.say);
- else if(d.goal){const g=S.goal,u=d.goal>0;setGoal(u?(g<5?g+1:(Math.floor(g/5)+1)*5):(g<=5?g-1:(Math.ceil(g/5)-1)*5))}
- else if(d.at){at=+d.at;show()}
  else if('mode'in d){stop();sc=d.mode;sn=0;if(sc)play();else paint()}
  else if(d.st){stop();sn=Math.max(0,Math.min(V[sc].length,sn+ +d.st));paint()}
  else if('play'in d){if(tm){stop();paint()}else play()}
  else if('backup'in d)saveFile('Radix-backup-'+day()+'.json',JSON.stringify(S),'application/json').then(()=>note('백업 파일을 만들었어요.')).catch(()=>note('저장을 취소했어요.'));
  else if(d.anki)saveAnki(d.anki=='all'?K:K.filter(known));
- else if('learn'in d){save(list[at].k,{s:day(),d:day(1),b:0});if(at<list.length-1){at++;show()}else draw()}
- else if('undo'in d){save(list[at].k,{s:'',d:'',b:0});draw()}
- else if('more'in d){const n=K.filter(x=>!known(x)&&!list.includes(x)).slice(0,S.goal);if(n.length){at=list.length;list=[...list,...n];show()}}
+ else if('learn'in d){save(card().x.k,{s:day(),d:day(1),b:0});view=='feed'||at<list.length-1?go(1):draw()}
+ else if('undo'in d){save(card().x.k,{s:'',d:'',b:0});draw()}
  else if('go'in d)go(+d.go);
  else if('back'in d){view='all';show()}
- else if('open'in d){open=true;draw()}
- else if('ans'in d){const x=due()[0],p=S.p[x.k],n=d.ans=='1'?Math.min(p.b+1,6):0;save(x.k,{s:p.s,d:day(GAP[n]),b:n});open=false;show()}
+ else if('open'in d){card().open=true;draw()}
+ else if('ans'in d){const f=card(),x=f.x,p=S.p[x.k],ok=d.ans=='1',early=p.d>day(),n=!ok?0:early?p.b:Math.min(p.b+1,6);// 때가 안 된 것을 미리 맞힌 것은 간격에 넣지 않는다
+  save(x.k,{s:p.s,d:ok&&early?p.d:day(GAP[n]),b:n});f.done=true;go(1)}
  else if(d.k){list=K;at=K.indexOf(by[d.k]);view='card';show()}});
-for(const v of['today','review','all','anki'])$('t-'+v).onclick=()=>{view=v;open=false;am='';if(v=='anki')ready().catch(()=>{});if(v=='today')mkToday();show()};
+for(const v of['feed','all','anki'])$('t-'+v).onclick=()=>{view=v;am='';if(v=='anki')ready().catch(()=>{});show()};
 addEventListener('keydown',e=>{if(e.key=='ArrowLeft')go(-1);if(e.key=='ArrowRight')go(1)});
 let sx=null,sy=0;
 app.addEventListener('touchstart',e=>{const o=e.target.closest('.big');sx=o?e.touches[0].clientX:null;sy=e.touches[0].clientY},{passive:true});
 app.addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0],x=t.clientX-sx;if(Math.abs(x)>45&&Math.abs(x)>Math.abs(t.clientY-sy))go(x<0?1:-1);sx=null});
-let cur=day();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cur!=day()){cur=day();if(view=='today')mkToday();draw()}});
-mkToday();draw();
+feed=[pick()];draw();
 navigator.storage?.persist?.().catch(()=>{});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }</script></body></html>
