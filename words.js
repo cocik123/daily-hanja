@@ -20,7 +20,20 @@ const hue=(s,ns,css)=>{const runs=[];[...s].forEach((c,i)=>{const r=runs.at(-1);
 const wordHtml=(w,x,css)=>hue(w.j,tones(w,x),css);
 const krHtml=(w,x,css)=>hue(w.kr,tones(w,x),css);
 const eumHtml=(w,x,css)=>{const t=tones(w,x);return hue(w.h,[...w.h].length==t.length?t:[],css)};
-// 가나를 소리 단위(きょ, っけ)로 끊어 바로 밑에 로마자를 놓는다. fn(가나 HTML, 로마자 HTML)이 한 칸을 만든다
-const yomiHtml=(w,x,fn,css)=>{const t=tones(w,x),ns=(split(w,x)||[]).flatMap((s,i)=>[...s].map(()=>t[i]));let p=0;
- return w.y.match(/っ?.[ゃゅょ]?/g).map(u=>{const a=p;p+=u.length;const r=roma(u),sok=u.length>1&&u[0]=='っ';
- return fn(hue(u,ns.slice(a,p),css),hue(r,[...r].map((_,i)=>sok&&!i?ns[a]:ns[p-1]),css))}).join('')};
+// 가나를 소리 나는 덩어리로 끊는다: [가나, 로마자, 표시, 시작 위치]. 예: がっこう → が ga | っ k 멈춤 | こう kō 길게
+// cut: 글자가 바뀌는 위치. 장음은 한 글자의 읽기 안에서만 생긴다. 場合(ば|あい)는 baai, 思う(おも|う)는 omou로 끊어 읽는다.
+const LONG={a:'あ',i:'い',u:'う',e:'いえ',o:'うお'},BAR={a:'ā',i:'ī',u:'ū',e:'ē',o:'ō'};
+const NOLONG=['みずうみ'];// 한 글자지만 みず+うみ(물+바다)로 된 말이라 이어지지 않는다
+const sounds=(y,cut)=>{const o=[];let p=0;for(const u of hira(y).match(/.[ゃゅょ]?/g)){const l=o.at(-1),v=l&&l[1].at(-1);
+  if(LONG[v]?.includes(u)&&!l[2]&&!cut.has(p)&&!NOLONG.includes(y)){l[0]+=y.slice(p,p+1);l[1]=l[1].slice(0,-1)+BAR[v];l[2]='길게'}
+  else o.push([y.slice(p,p+u.length),u=='っ'?'':roma(u),'',p]);p+=u.length}
+ o.forEach((a,i)=>{const n=o[i+1]?.[1]||'';if(a[0]=='っ'||a[0]=='ッ'){a[1]=n.startsWith('ch')?'t':n[0]||'';a[2]='멈춤'}
+  // ん은 다음 소리를 낼 입 모양을 미리 만들면서 소리가 바뀐다
+  if(a[0]=='ん'||a[0]=='ン')a[2]=/^[mbp]/.test(n)?'ㅁ받침':/^[kg]/.test(n)?'ㅇ받침':/^[tdnrzjc]/.test(n)?'ㄴ받침':'콧소리'});return o};
+// 읽기 목록(ニチ・ジツ, おお.きい)을 소리 나는 로마자로. 점은 한자와 뒤에 붙는 가나의 경계
+const pron=s=>!s?'':s.split('・').map(r=>sounds(r.replace('.',''),new Set([r.indexOf('.')])).map(a=>a[1]).join('')).join(' / ');
+// 가나끼리는 이어 읽으므로(しい → shī) 한자가 끼는 곳만 경계다. 통째로 읽는 말은 경계가 없다
+const cuts=(w,x)=>{const c=new Set(),j=[...w.j],kana=t=>/[ぁ-ん]/.test(t||'');let p=0;(split(w,x)||[]).forEach((t,i)=>{if(!(kana(j[i])&&kana(j[i-1])))c.add(p);p+=t.length});return c};
+// 덩어리마다 바로 밑에 로마자와 표시를 놓는다. fn(가나 HTML, 로마자 HTML, 표시)이 한 칸을 만든다
+const yomiHtml=(w,x,fn,css)=>{const t=tones(w,x),ns=(split(w,x)||[]).flatMap((s,i)=>[...s].map(()=>t[i]));
+ return sounds(w.y,cuts(w,x)).map(([u,r,m,p])=>fn(hue(u,ns.slice(p,p+u.length),css),hue(r,[...r].map(()=>ns[p]),css),m)).join('')};
