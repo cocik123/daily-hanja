@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radix</title>
+<meta name="description" content="한자를 한 글자씩 크게 보며 유래, 구성, 획순, 일본어 읽기를 매일 익히는 앱">
+<meta name="theme-color" content="#c4261d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Radix">
+<style>
+@font-face{font-family:RK;src:url(fonts/kr.woff2);font-display:swap}@font-face{font-family:RJ;src:url(fonts/jp.woff2);font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161312);--ink:light-dark(#171412,#f5efec);--sub:light-dark(#635955,#b9aba5);--red:light-dark(#c4261d,#ff7a6b);--grid:light-dark(#efaaa3,#713a34);--soft:light-dark(#fdebe8,#2b1d1b);--on:light-dark(#fff,#1d0b08)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:560px;margin:auto;padding:12px 16px 110px}
+.k{font-family:RK,"Noto Serif KR","Noto Serif CJK KR",serif}
+.j{font-family:RJ,"Noto Serif JP","Hiragino Mincho ProN",serif}
+h1{font-size:19px;margin:0;line-height:1.3}h2{font-size:17px;margin:28px 0 8px;color:var(--red)}
+p{margin:6px 0}small{font-size:14px;color:var(--sub)}
+button{font:inherit;font-weight:500;color:inherit;min-height:44px;border:0;border-radius:10px;background:var(--soft);padding:8px 14px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:disabled{opacity:.35}
+.go{background:var(--red);color:var(--on);font-weight:700}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}
+.big{position:relative;width:min(100%,58vh);aspect-ratio:1;margin:8px auto;border:2px solid var(--red);display:grid;place-items:center;container-type:inline-size;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.big svg{position:absolute;inset:0;width:100%;height:100%;stroke:var(--grid);stroke-dasharray:2 2;stroke-width:.5}
+.big b{position:relative;font-size:82cqw;line-height:1;font-weight:500}
+.big .s{stroke:var(--ink);stroke-dasharray:none;stroke-width:4.5;fill:none;stroke-linecap:round;stroke-linejoin:round}.s .g{opacity:.13}.s .now{stroke:var(--red)}.s text{font:700 6px "Noto Sans KR",sans-serif;fill:var(--red);stroke:none}
+.run{stroke-dasharray:100 200;animation:run .65s ease-in-out}@keyframes run{from{stroke-dashoffset:101}to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.run{animation:none}}
+.ctl{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}.ctl [aria-pressed=true]{background:var(--red);color:var(--on)}.ctl output{align-self:center;min-width:64px;text-align:center}
+.name{text-align:center;font-size:34px;font-weight:700;line-height:1.25;margin:12px 0 2px}
+.mid{text-align:center}
+.read{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--grid);border-block:2px solid var(--grid);margin-top:16px}
+.read button{background:var(--bg);border-radius:0;text-align:center;padding:12px 6px}
+.read strong{display:block;font-size:25px;line-height:1.35}
+.org{display:flex;gap:16px;align-items:center}
+.org svg{flex:none;width:36%;max-width:170px;fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;background:var(--soft);border-radius:10px}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:4px 0 12px}
+.eq div{text-align:center;line-height:1.3}.eq .k{display:block;font-size:54px;line-height:1.15}
+.eq i{font-style:normal;font-size:26px;color:var(--red)}
+.file{position:relative;flex:1;display:grid;place-items:center;min-height:44px;border-radius:10px;background:var(--soft);font-weight:500}.file input{position:absolute;inset:0;width:100%;opacity:0;font-size:16px}.file:focus-within{outline:3px solid var(--red)}
+.w{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;background:none;border-radius:0;border-bottom:1px solid var(--grid);padding:10px 0;text-align:left;font-weight:400}
+.w .j{font-size:28px;line-height:1.3;display:block}.w span:last-child{text-align:right}
+.row{display:flex;gap:10px;margin:18px 0}.row button{flex:1}
+.pick{display:flex;gap:6px;align-items:center}.pick button{padding:4px 12px}.pick [aria-pressed=true],nav [aria-current=page]{background:var(--red);color:var(--on)}
+.all{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}
+.all button{font-size:33px;padding:4px;line-height:1.4}.all .done{background:var(--red);color:var(--on)}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--grid);padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px))}
+nav div{max-width:528px;margin:auto;display:flex;gap:8px}nav button{flex:1}
+</style></head><body>
+<main id="app"></main>
+<nav aria-label="메뉴"><div><button id="t-today">오늘</button><button id="t-review">복습</button><button id="t-all">전체</button><button id="t-anki">Anki</button></div></nav>
+<script src="data.js"></script>
+<script src="strokes.js"></script>
+<script src="anki.js"></script>
+<script>{
+const $=i=>document.getElementById(i),app=$('app');
+const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const GAP=[1,2,4,7,15,30,60],LS='hanja-v1';
+let S={p:{},goal:3,gt:0};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(LS)||'{}'))}catch{}
+const local=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch{}};
+const save=(k,v)=>{v={...v,t:Date.now()};S.p[k]=v;local()};
+const known=x=>S.p[x.k]?.s;
+const due=()=>K.filter(x=>known(x)&&S.p[x.k].d<=day());
+const doneToday=()=>K.filter(x=>known(x)==day());
+let view='today',list=[],at=0,from='today',open=false;
+const mkToday=()=>{const d=doneToday();list=[...d,...K.filter(x=>!known(x)).slice(0,Math.max(0,S.goal-d.length))];at=Math.min(d.length,Math.max(0,list.length-1))};
+const grid='<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V100M0 50H100M0 0L100 100M100 0L0 100"/></svg>';
+// 획순: sc = 보여줄 글자(없으면 글자 모드), sn = 그린 획 수
+let sc='',sn=0,tm=0,shown=null,am='';
+const ctlIn=x=>{const b=(c,t)=>`<button data-mode="${c}" aria-pressed="${sc==c}">${t}</button>`;return b('','글자')+b(x.k,x.jp?x.k+' 획순':'획순')+(x.jp?b(x.jp,x.jp+' 획순'):'')+(sc?`<span style="flex-basis:100%"></span><button data-st="-1" ${sn?'':'disabled'}>이전 획</button><output>${sn} / ${V[sc].length}획</output><button data-st="1" ${sn<V[sc].length?'':'disabled'}>다음 획</button><button class="go" data-play>${tm?'멈춤':'재생'}</button>`:'')};
+const face=x=>sc?grid+`<svg class="s" viewBox="0 0 109 109" role="img" aria-label="${sc} 획순, ${V[sc].length}획 중 ${sn}획">${V[sc].map(d=>`<path class="g" d="${d}"/>`).join('')}${V[sc].slice(0,sn).map((d,i)=>{const[a,b]=d.match(/-?[\d.]+/g);return`<path pathLength="100" class="${i==sn-1?'now run':''}" d="${d}"/><text x="${Math.max(1,a-6)}" y="${Math.max(6,b-1)}">${i+1}</text>`}).join('')}</svg>`:grid+`<b class="k">${x.k}</b>`;
+const paint=()=>{const b=$('big'),c=$('ctl');if(!b||!shown)return;b.innerHTML=face(shown);if(c)c.innerHTML=ctlIn(shown)};
+const stop=()=>{clearTimeout(tm);tm=0};
+const tick=()=>{if(sn<V[sc].length){sn++;tm=sn<V[sc].length?setTimeout(tick,850):0}else tm=0;paint()};
+const play=()=>{stop();if(sn>=V[sc].length)sn=0;tick()};
+const big=x=>{if(shown!=x){stop();sc="";sn=0;shown=x}return`<div class="big" id="big">${face(x)}</div>`};
+const say=(t,l,c)=>`<button data-say="${t}"><small>${l}</small><strong class="j">${c}</strong><small>${roma(t)}</small></button>`;
+const ctl=x=>`<div class="ctl" id="ctl">${ctlIn(x)}</div>`;
+const detail=x=>`${ctl(x)}<p class="name">${x.n}</p>${x.jp?`<p class="mid">일본에서는 <span class="j" style="font-size:34px">${x.jp}</span></p>`:''}
+<div class="read">${say(x.on,'음독 · 중국에서 온 소리',x.on)}${x.kun?say(ku(x),'훈독 · 일본 고유의 말',x.kun.includes('.')?x.kun.replace('.','<span style="color:var(--red)">')+'</span>':x.kun):'<button disabled><small>훈독</small><strong>거의 안 씀</strong></button>'}</div>
+<p class="mid"><small id="msg" role="status">읽기나 단어를 누르면 일본어로 들려줘요</small></p>
+<h2>어떻게 생겨났나</h2>
+${x.parts.length?`<div class="eq">${x.parts.map(([a,b])=>`<div><span class="k">${a}</span><small>${b}</small></div>`).join('<i>+</i>')}<i>=</i><div><span class="k">${x.k}</span><small>${x.n}</small></div></div>`:''}
+<div class="org">${P[x.k]?`<svg viewBox="-8 -8 116 116" role="img" aria-label="${x.n}의 유래를 나타낸 그림"><path d="${P[x.k]}"/></svg>`:''}<div><b>${x.ty} · ${TY[x.ty]}</b><p>${x.st}</p></div></div>
+<h2>이 글자가 든 단어</h2>
+${x.w.map(w=>`<button class="w" data-say="${w.y}"><span><span class="j">${w.j}</span><small>${w.h}${w.kr!=w.j?` · 한국 표기 ${w.kr}`:''}</small></span><span>${w.y}${w.m?`<br><small>${w.m}</small>`:""}</span></button>`).join('')}`;
+const nav=()=>{for(const v of['today','review','all','anki']){const b=$('t-'+v);v==view||(view=='card'&&v=='all')?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}const n=due().length;$('t-review').textContent=n?`복습 ${n}`:'복습'};
+const draw=()=>{nav();if(view=='all'||view=='anki'){stop();shown=null}
+ if(view=='today'||view=='card'){const x=list[at],pick=[1,3,5].map(n=>`<button data-goal="${n}" aria-pressed="${S.goal==n}">${n}</button>`).join('');
+  const fin=view=='today'&&doneToday().length>=S.goal;
+  if(!x){app.innerHTML=`<h1>모두 배웠어요</h1><p>${K.length}자를 전부 익혔어요. 이제 복습으로 오래 기억하세요.</p>`;return}
+  app.innerHTML=`<div class="top">${view=='card'?`<button data-back>목록으로</button><h1>${x.g}</h1>`:`<h1>오늘의 한자 ${at+1}/${list.length}</h1><div class="pick" role="group" aria-label="하루에 배울 글자 수"><small>하루</small>${pick}</div>`}</div>
+  ${big(x)}${detail(x)}
+  <div class="row">${known(x)?`<button data-undo>익힘 취소</button>`:`<button class="go" data-learn>익혔어요</button>`}</div>
+  ${fin?`<p class="mid">오늘 몫을 다 했어요. 내일 복습에서 다시 만나요.</p><div class="row"><button data-more>더 배우기</button></div>`:''}
+  <div class="row"><button data-go="-1" ${at?'':'disabled'}>이전</button><button data-go="1" ${at<list.length-1?'':'disabled'}>다음</button></div>`}
+ else if(view=='review'){const q=due(),x=q[0];
+  if(!x){const nx=K.filter(known).map(y=>S.p[y.k].d).sort()[0];app.innerHTML=`<h1>지금 복습할 글자가 없어요</h1><p>${nx?`다음 복습은 ${+nx.slice(5,7)}월 ${+nx.slice(8)}일이에요.`:'‘오늘’에서 글자를 익히면 다음 날 여기에 나와요.'}</p><p>복습은 1, 2, 4, 7, 15, 30, 60일로 간격을 넓혀요. 잊을 듯할 때 애써 떠올려야 기억이 더 오래 남기 때문이에요.</p>`;return}
+  app.innerHTML=`<div class="top"><h1>복습 · ${q.length}자 남음</h1></div>${big(x)}${open?`<div class="row"><button data-ans="0">몰랐어요</button><button class="go" data-ans="1">기억났어요</button></div>`+detail(x):`<p class="mid">뜻과 소리, 일본어 읽기를 떠올려 보세요</p><div class="row"><button class="go" data-open>답 보기</button></div>`}`}
+ else if(view=='anki'){const n=K.filter(known).length;app.innerHTML=`<h1>Anki로 보내기</h1><p>앞면은 큰 글자, 뒷면은 뜻, 일본어 읽기, 획순 애니메이션, 유래, 단어예요.</p>
+<div class="row"><button class="go" data-anki="known" ${n?'':'disabled'}>익힌 ${n}자 저장</button><button data-anki="all">전체 ${K.length}자 저장</button></div><p role="status" id="am">${am}</p>
+<h2>가져오는 방법</h2><p>1. 위 버튼으로 <b>.apkg</b> 파일을 저장해요.</p><p>2. 저장된 파일을 열어 Anki를 골라요. 안 열리면 Anki의 가져오기에서 골라요.</p><p>3. ‘매일 한자’ 덱이 저절로 생기고 카드가 들어가요.</p>
+<h2>같은 글자는 한 장만</h2><p>글자마다 고정된 번호가 있어요. 다시 가져와도 새 카드가 생기지 않고, 하던 복습 일정도 그대로예요.</p>
+<p><small>획순 데이터: <a href="https://kanjivg.tagaini.net" style="color:inherit">KanjiVG</a>, Ulrich Apel, CC BY-SA 3.0. 일본 기준이라 한국과 순서가 다른 글자가 있어요.</small></p>`}
+ else app.innerHTML=`<h1>전체 ${K.length}자 중 ${K.filter(known).length}자 익힘</h1><p><small>빨간 칸이 익힌 글자예요. 앞에서부터 배우면 뒤 글자의 부품을 미리 알게 돼요. 유래 그림은 옛 글자를 베낀 것이 아니라 이해를 돕는 단순한 그림이에요.</small></p>`+G.map(([g])=>`<h2>${g}</h2><div class="all">${K.filter(x=>x.g==g).map(x=>`<button class="k ${known(x)?'done':''}" data-k="${x.k}" aria-label="${x.k} ${x.n}${known(x)?', 익힘':''}">${x.k}</button>`).join('')}</div>`).join('')+`<h2>기록 백업</h2><p>공부 기록은 이 폰 안에만 있어요. 폰을 바꾸거나 브라우저 데이터를 지우기 전에 백업하세요.</p><div class="row"><button data-backup>백업 저장</button><label class="file">백업 불러오기<input type="file" id="restore" accept=".json,application/json"></label></div><p role="status" id="am">${am}</p>`};
+const show=()=>{draw();scrollTo(0,0)};
+const go=n=>{if((view=='today'||view=='card')&&list[at+n]){at+=n;show()}};
+const speak=t=>{const m=$('msg');try{if(!window.speechSynthesis)throw 0;const u=new SpeechSynthesisUtterance(hira(t).replace(/・/g,'、'));u.lang='ja-JP';u.rate=.8;const v=speechSynthesis.getVoices(),j=v.find(a=>/^ja/i.test(a.lang));if(j)u.voice=j;else if(v.length&&m)m.textContent='이 기기에 일본어 음성이 없어 발음이 이상할 수 있어요';u.onerror=e=>{if(m&&!/cancel|interrupt/.test(e.error))m.textContent='여기서는 소리를 낼 수 없어요. 폰 브라우저에서 열어 보세요'};speechSynthesis.cancel();speechSynthesis.speak(u)}catch{if(m)m.textContent='여기서는 소리를 낼 수 없어요. 폰 브라우저에서 열어 보세요'}};
+// 파일 내보내기: 아이폰은 공유 창, 나머지는 바로 내려받기
+const saveFile=async(name,data,type)=>{const file=new File([data],name,{type});
+ if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1))if(navigator.canShare?.({files:[file]}))return navigator.share({files:[file]});
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
+const load=u=>new Promise((ok,no)=>{const t=document.createElement('script');t.src=u;t.onload=ok;t.onerror=()=>{t.remove();no(Error(u))};document.head.append(t)});
+let parts=null;// 1MB쯤 되는 부품이라 Anki 탭을 처음 열 때만 읽는다
+const ready=()=>parts??=(async()=>{await Promise.all([window.initSqlJs||load('vendor/sql-wasm.js'),window.JSZip||load('vendor/jszip.min.js')]);return initSqlJs({locateFile:f=>'vendor/'+f})})().catch(e=>{parts=null;throw e});
+const note=t=>{am=t;const e=$('am');if(e)e.textContent=t};
+const saveAnki=async xs=>{try{note('만드는 중이에요…');const d=await makeApkg(xs,await ready(),JSZip);await saveFile('Radix-'+day()+'.apkg',d,'application/octet-stream');note(xs.length+'자가 든 파일을 만들었어요. 열어서 Anki로 가져오세요.')}
+ catch(e){note(e?.name=='AbortError'?'저장을 취소했어요.':e?.name=='NotAllowedError'?'준비됐어요. 버튼을 한 번 더 눌러 주세요.':'만들지 못했어요. 인터넷에 연결한 뒤 다시 눌러 주세요.')}};
+const D=/^(\d{4}-\d\d-\d\d)?$/;
+const restore=async file=>{try{const o=JSON.parse(await file.text());if(!o||typeof o.p!='object'||!o.p)throw 0;let n=0;
+ for(const[k,b]of Object.entries(o.p)){if(!by[k]||!b||!D.test(b.s)||!D.test(b.d))continue;const a=S.p[k];if(!a||+b.t>a.t){S.p[k]={s:b.s,d:b.d,b:Math.max(0,Math.min(6,+b.b|0)),t:+b.t||0};n++}}
+ if([1,3,5].includes(o.goal))S.goal=o.goal;local();draw();note(n?n+'자의 기록을 불러왔어요.':'이미 최신 기록이에요.')}catch{note('이 파일은 Radix 백업이 아니에요.')}};
+app.addEventListener('change',e=>{if(e.target.id=='restore'&&e.target.files[0])restore(e.target.files[0])});
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.say)speak(d.say);
+ else if(d.goal){S.goal=+d.goal;S.gt=Date.now();local();mkToday();show()}
+ else if('mode'in d){stop();sc=d.mode;sn=0;if(sc)play();else paint()}
+ else if(d.st){stop();sn=Math.max(0,Math.min(V[sc].length,sn+ +d.st));paint()}
+ else if('play'in d){if(tm){stop();paint()}else play()}
+ else if('backup'in d)saveFile('Radix-backup-'+day()+'.json',JSON.stringify(S),'application/json').then(()=>note('백업 파일을 만들었어요.')).catch(()=>note('저장을 취소했어요.'));
+ else if(d.anki)saveAnki(d.anki=='all'?K:K.filter(known));
+ else if('learn'in d){save(list[at].k,{s:day(),d:day(1),b:0});if(at<list.length-1){at++;show()}else draw()}
+ else if('undo'in d){save(list[at].k,{s:'',d:'',b:0});draw()}
+ else if('more'in d){const n=K.filter(x=>!known(x)&&!list.includes(x)).slice(0,S.goal);if(n.length){at=list.length;list=[...list,...n];show()}}
+ else if('go'in d)go(+d.go);
+ else if('back'in d){view='all';show()}
+ else if('open'in d){open=true;draw()}
+ else if('ans'in d){const x=due()[0],p=S.p[x.k],n=d.ans=='1'?Math.min(p.b+1,6):0;save(x.k,{s:p.s,d:day(GAP[n]),b:n});open=false;show()}
+ else if(d.k){list=K;at=K.indexOf(by[d.k]);view='card';show()}});
+for(const v of['today','review','all','anki'])$('t-'+v).onclick=()=>{view=v;open=false;am='';if(v=='anki')ready().catch(()=>{});if(v=='today')mkToday();show()};
+addEventListener('keydown',e=>{if(e.key=='ArrowLeft')go(-1);if(e.key=='ArrowRight')go(1)});
+let sx=null,sy=0;
+app.addEventListener('touchstart',e=>{const o=e.target.closest('.big');sx=o?e.touches[0].clientX:null;sy=e.touches[0].clientY},{passive:true});
+app.addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0],x=t.clientX-sx;if(Math.abs(x)>45&&Math.abs(x)>Math.abs(t.clientY-sy))go(x<0?1:-1);sx=null});
+let cur=day();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cur!=day()){cur=day();if(view=='today')mkToday();draw()}});
+mkToday();draw();
+navigator.storage?.persist?.().catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}</script></body></html>
