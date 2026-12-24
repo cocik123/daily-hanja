@@ -5,7 +5,7 @@ const ankiStroke=c=>{const p=V[c];if(!p)return'';const T=.7;
 const ankiFront=x=>`<div style="font-size:150px;line-height:1.2;text-align:center;font-family:'Noto Serif KR','Noto Serif CJK KR',serif">${x.k}</div>`;
 const ankiBack=x=>{const li=(a,b)=>b?`<div><small style="opacity:.7">${a}</small> ${b}</div>`:'';
  return `<style>.hj{stroke-dasharray:100 200;animation:hj .6s linear backwards}@keyframes hj{from{stroke-dashoffset:101}to{stroke-dashoffset:0}}</style><div style="text-align:center;font-size:20px;line-height:1.6"><div style="font-size:32px"><b>${x.n}</b></div>`
- +li('음독',`<b lang="ja">${x.on}</b> (${roma(x.on)})`)+(x.kun?li('훈독',`<b lang="ja">${x.kun.replace('.','·')}</b> (${roma(ku(x))})`):'')+(x.jp?li('일본 글자체',`<b lang="ja" style="font-size:36px">${x.jp}</b>`):'')
+ +li('음독',`<b lang="ja">${x.on}</b> (${roma(x.on)})`)+(x.kun?li('훈독',`<b lang="ja">${x.kun.replaceAll('.','·').replace('・',', ')}</b> (${roma(ku(x))})`):'')+(x.jp?li('일본 글자체',`<b lang="ja" style="font-size:36px">${x.jp}</b>`):'')
  +ankiStroke(x.k)+(x.parts.length?`<div>${x.parts.map(([a,b])=>`<b>${a}</b> ${b}`).join(' + ')}</div>`:'')
  +`<div style="text-align:left;margin:12px auto;max-width:560px"><b>${x.ty}</b> ${x.st}</div>`
  +x.w.map(w=>`<div><b lang="ja" style="font-size:26px">${w.j}</b> ${w.y} · ${w.m||w.h}</div>`).join('')+'</div>'};
