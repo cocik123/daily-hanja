@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Radix">
-<link rel="stylesheet" href="fonts/fonts.css?v=9">
+<link rel="stylesheet" href="fonts/fonts.css?v=10">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#161312);--ink:light-dark(#171412,#f5efec);--sub:light-dark(#635955,#b9aba5);--red:light-dark(#c4261d,#ff7a6b);--grid:light-dark(#efaaa3,#713a34);--soft:light-dark(#fdebe8,#2b1d1b);--on:light-dark(#fff,#1d0b08)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -36,7 +36,7 @@ button:disabled{opacity:.35}
 .ctl{display:flex;gap:5px;justify-content:center;margin:0}.ctl button{padding:4px 9px;white-space:nowrap;font-size:16px;min-width:42px;min-height:42px}.ctl [aria-pressed=true]{background:var(--red);color:var(--on)}.ctl output{align-self:center;min-width:46px;font-size:14px;text-align:center}
 .hero{flex:1 1 150px;display:flex;gap:12px}.hero .cell{flex:0 0 58%;container-type:size;display:grid;place-items:center}.hero .big{width:min(100cqw,100cqh);margin:0;cursor:zoom-in}
 .big .z{position:absolute;inset:auto 4px 4px auto;width:18px;height:18px;stroke:var(--red);stroke-dasharray:none;stroke-width:2;fill:none}
-.side{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px}.name{font-size:21px;font-weight:700;line-height:1.25;margin:0}.name .j{color:var(--sub);font-weight:500;white-space:nowrap}
+.side{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px}.name{font-size:21px;font-weight:700;line-height:1.25;margin:0}.name small{font-weight:400}.name .j{color:var(--sub);font-weight:500;white-space:nowrap}
 .side button{display:block;width:100%;text-align:left;padding:5px 8px;line-height:1.25}.side strong{display:block;font-size:18px;line-height:1.3}.side small{font-size:12px;line-height:1.25;display:block}
 .zoom>:not(.hero,.ctl){display:none}.zoom .side{display:none}.zoom .cell{flex:1}.zoom .big{cursor:zoom-out}
 .org{display:flex;gap:10px;align-items:center;font-size:clamp(13px,1.9dvh,16px);line-height:1.45}.org p{margin:0}
@@ -46,7 +46,9 @@ button:disabled{opacity:.35}
 .w{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;background:none;border-radius:0;border-top:1px solid var(--grid);padding:4px 0;text-align:left;font-weight:400}
 .w .j{font-size:24px;line-height:1.2;display:block}.w small{font-size:13px;line-height:1.3;display:block}.w>:last-child{text-align:right}
 .w em{font-style:normal;font-weight:700}.c0{color:var(--red)}.c1{color:light-dark(#1a5fb4,#82b8ff)}.c2{color:light-dark(#0b7a4b,#6fd6a3)}.c3{color:light-dark(#8a3fb0,#d9a3f5)}
-.yo{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:1px 3px}.yo span{display:grid;align-content:start;justify-items:center;line-height:1.2;font-size:17px}.yo i{font:400 12px/1.2 sans-serif;color:var(--sub)}
+.cj{display:flex;gap:2px}.cj>span{text-align:center}
+.sk{display:inline-block;font-size:.8em;line-height:1.05;border:1px solid;border-radius:4px;padding:0 1px;margin:0 1px}
+.yo{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:1px 3px}.yo>span{display:grid;align-content:start;justify-items:center;line-height:1.2;font-size:17px}.yo i{font:400 12px/1.2 sans-serif;color:var(--sub)}
 .yo u{font:400 11px/1.25 sans-serif;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:4px;padding:0 3px;white-space:nowrap}
 .row{display:flex;gap:10px;margin:18px 0}.row button{flex:1}
 nav [aria-current=page]{background:var(--red);color:var(--on)}
@@ -57,15 +59,15 @@ nav [aria-current=page]{background:var(--red);color:var(--on)}
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--grid);padding:6px 16px calc(6px + env(safe-area-inset-bottom,0px))}
 nav div{max-width:528px;margin:auto;display:flex;gap:8px}nav button{flex:1}
 /* 화면이 길수록 남는 높이를 글자 크기로 돌린다 */
-@media(min-height:720px){.hero .cell{flex-basis:63%}.w{padding:6px 0}.w .j{font-size:28px}.w small{font-size:14px}.yo span{font-size:19px}.yo i{font-size:13px}.yo u{font-size:12px}}
-@media(min-height:780px){.hero{flex-direction:column;gap:8px}.hero .cell{flex:1 1 200px}.side{flex:none;display:grid;grid-template-columns:1fr 1fr}.side .name,.side #msg{grid-column:1/-1;text-align:center}.side .name{font-size:24px}.side button{text-align:center}.side #msg:empty{display:none}}
+@media(min-height:720px){.hero .cell{flex-basis:63%}.w{padding:6px 0}.w .j{font-size:28px}.w small{font-size:14px}.yo>span{font-size:19px}.yo i{font-size:13px}.yo u{font-size:12px}}
+@media(min-height:780px){.hero{flex-direction:column;gap:8px}.hero .cell{flex:1 1 200px}.side{flex:none;display:grid;grid-template-columns:1fr 1fr}.side .name,.side #msg{grid-column:1/-1;text-align:center}.side .name{font-size:24px}.side .name small{display:inline;margin-right:8px}.side button{text-align:center}.side #msg:empty{display:none}}
 </style></head><body>
 <main id="app"></main>
 <nav aria-label="메뉴"><div><button id="t-feed">이어서</button><button id="t-all">전체</button><button id="t-anki">Anki</button><button id="t-help" aria-label="도움말">?</button></div></nav>
-<script src="data.js?v=9"></script>
-<script src="words.js?v=9"></script>
-<script src="strokes.js?v=9"></script>
-<script src="anki.js?v=9"></script>
+<script src="data.js?v=10"></script>
+<script src="words.js?v=10"></script>
+<script src="strokes.js?v=10"></script>
+<script src="anki.js?v=10"></script>
 <script>{
 const $=i=>document.getElementById(i),app=$('app');
 const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -99,21 +101,22 @@ const tick=()=>{if(sn<V[sc].length){sn++;tm=sn<V[sc].length?setTimeout(tick,850)
 const play=()=>{stop();if(sn>=V[sc].length)sn=0;tick()};
 const ZOOM='<svg class="z" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 2H16V7M7 16H2V11M16 2L11 7M2 16L7 11"/></svg>';
 const big=(x,z)=>{if(shown!=x){stop();sc='';sn=0;shown=x}return`<div class="big" id="big" ${z?'data-zoom role="button" tabindex="0" aria-label="글자 크게 보기"':''}>${face(x)}${z?ZOOM:''}</div>`};
-const say=(t,l,c,r)=>`<button data-say="${t}"><small>${l}</small><strong class="j">${c}</strong><small>${pron(r)}</small></button>`;
+const SK='class="sk"';
+const say=(t,l,c,r)=>`<button data-say="${t}"><small>${l}</small><strong class="j">${small(c,SK)}</strong><small>${pron(r)}</small></button>`;
 const ctl=x=>`<div class="ctl" id="ctl">${ctlIn(x)}</div>`;
 const tint=n=>`class="c${n}"`;
-const yomi=(w,x)=>`<span class="yo">${yomiHtml(w,x,(a,b,m)=>`<span lang="ja"><bdi>${a}</bdi><i lang="en">${b}</i>${m?`<u lang="ko">${m}</u>`:''}</span>`,tint)}</span>`;
+const yomi=(w,x)=>`<span class="yo">${yomiHtml(w,x,(a,b,m)=>`<span lang="ja"><bdi>${small(a,SK)}</bdi><i lang="en">${b}</i>${m?`<u lang="ko">${m}</u>`:''}</span>`,tint)}</span>`;
 // 글자 하나에 관한 모든 것. 설명글은 여기 두지 않고 도움말(help)에 모은다
-const detail=x=>`<div class="hero"><div class="cell">${big(x,1)}</div><div class="side"><p class="name">${x.n}${x.jp?` <span class="j" aria-label="일본 글자체 ${x.jp}">日 ${x.jp}</span>`:''}</p>
+const detail=x=>`<div class="hero"><div class="cell">${big(x,1)}</div><div class="side"><p class="name"><small>${x.g}</small>${x.n}${x.jp?` <span class="j" aria-label="일본 글자체 ${x.jp}">日 ${x.jp}</span>`:''}</p>
 ${say(x.on,'음독',x.on,x.on)}${x.kun?say(ku(x),'훈독',x.kun.split('・').map(k=>k.replace(/\.(.*)/,'<span style="color:var(--red)">$1</span>')).join('・'),x.kun):'<small>훈독은 거의 안 써요</small>'}<small id="msg" role="status"></small></div></div>
 ${ctl(x)}
-<div class="org">${P[x.k]?`<svg viewBox="-8 -8 116 116" role="img" aria-label="${x.n}의 유래를 나타낸 그림"><path d="${P[x.k]}"/></svg>`:''}<div><p class="eq"><b>${x.ty}</b> ${x.parts.map(([a,b])=>`<span class="k">${a}</span> ${b}`).join(' + ')}</p><p>${x.st}</p></div></div>
-<div>${x.w.map(w=>`<button class="w" data-say="${w.y}"><span><span class="j">${wordHtml(w,x,tint)}</span><small>${eumHtml(w,x,tint)}${w.kr!=w.j?` ${krHtml(w,x,tint)}`:''}${w.m?` · ${w.m}`:''}</small></span>${yomi(w,x)}</button>`).join('')}</div>`;
+<div class="org">${P[x.k]?`<svg viewBox="-8 -8 116 116" role="img" aria-label="${x.n}의 유래를 나타낸 그림"><path d="${P[x.k]}"/></svg>`:''}<div><p class="eq"><b>${x.ty}</b> ${x.parts.map(([a,b])=>`<span class="k">${a}</span> ${b}`).join(' + ')}</p>${x.st?`<p>${x.st}</p>`:''}</div></div>
+<div>${x.w.map(w=>`<button class="w" data-say="${w.y}"><span><span class="cj">${wordHtml(w,x,(a,b)=>`<span><span class="j">${a}</span><small>${b}</small></span>`,tint)}</span>${w.m?`<small>${w.m}</small>`:''}</span>${yomi(w,x)}</button>`).join('')}</div>`;
 const help=()=>`<h1>도움말</h1><div class="help">
 <h2>화면 쓰는 법</h2><p>큰 글자를 누르면 화면 가득 커지고, 다시 누르면 돌아와요. 전체 목록의 빨간 칸은 익힌 글자예요. 옆으로 밀면 다음 글자로 넘어가요.</p><p>읽기나 단어를 누르면 일본어로 들려줘요. 日 옆의 글자는 일본에서 쓰는 모양이에요.</p>
 <h2>음독과 훈독</h2><dl><dt>음독</dt><dd>중국에서 온 소리예요. 한국 한자음과 닮았어요.</dd><dt>훈독</dt><dd>같은 뜻의 일본 고유어로 읽는 소리예요. 빨간 가나는 한자 뒤에 붙여 쓰는 부분이에요.</dd></dl>
 <h2>단어의 색</h2><p>빨간색이 지금 배우는 글자의 자리와 소리예요. 다른 글자도 같은 색끼리 짝이에요. 今日(きょう)처럼 읽기에 색이 없으면 글자별로 나눌 수 없이 통째로 읽는 말이에요.</p>
-<h2>발음 표시</h2><dl><dt>길게</dt><dd>앞소리를 한 박 더 끌어요. ō는 ‘오우’가 아니라 ‘오-’, ē는 ‘에이’보다 ‘에-’에 가까워요.</dd><dt>멈춤</dt><dd>작은 っ 자리에서 숨을 막고 한 박 쉬어요.</dd><dt>ㅁ·ㄴ·ㅇ받침</dt><dd>ん은 다음 소리를 낼 입 모양을 미리 만들어서 소리가 달라져요.</dd><dt>콧소리</dt><dd>ん 뒤가 말끝이거나 모음, s, h, y, w일 때예요. 혀를 대지 않고 코로 울려요. ㄴ과 ㅇ의 중간쯤이에요.</dd><dt>한 박</dt><dd>위의 소리는 모두 한 박을 꽉 채워요. きょ처럼 작은 ゃゅょ가 붙은 것은 둘이 합쳐 한 박이에요.</dd></dl>
+<h2>발음 표시</h2><dl><dt>길게</dt><dd>앞소리를 한 박 더 끌어요. ō는 ‘오우’가 아니라 ‘오-’, ē는 ‘에이’보다 ‘에-’에 가까워요.</dd><dt>멈춤</dt><dd>작은 っ 자리에서 숨을 막고 한 박 쉬어요.</dd><dt>ㅁ·ㄴ·ㅇ받침</dt><dd>ん은 다음 소리를 낼 입 모양을 미리 만들어서 소리가 달라져요.</dd><dt>콧소리</dt><dd>ん 뒤가 말끝이거나 모음, s, h, y, w일 때예요. 혀를 대지 않고 코로 울려요. ㄴ과 ㅇ의 중간쯤이에요.</dd><dt>한 박</dt><dd>위의 소리는 모두 한 박을 꽉 채워요. きょ처럼 작은 ゃゅょ가 붙은 것은 둘이 합쳐 한 박이에요.</dd><dt>테두리 친 작은 가나</dt><dd>っ, ゃ, ゅ, ょ는 작게 쓰는 글자예요. 크게 쓴 つ, や, ゆ, よ와 소리가 달라서 테두리로 구분했어요.</dd></dl>
 <h2>글자가 만들어진 방법</h2><dl>${['상형','지사','회의','형성','가차'].map(k=>`<dt>${k}</dt><dd>${TY[k]}</dd>`).join('')}</dl><p>유래 그림은 옛 글자를 베낀 것이 아니라 이해를 돕는 단순한 그림이에요. 전체 목록을 앞에서부터 배우면 뒤 글자의 부품을 미리 알게 돼요.</p>
 <h2>이어서와 복습</h2><p>하던 데서 이어지고, 익힌 글자가 다시 볼 때가 되면 새 글자 사이에 섞여 나와요. 그때는 뜻과 소리, 읽기를 먼저 떠올린 뒤 답을 보세요.</p><p>다시 보는 간격은 1, 2, 4, 7, 15, 30, 60일로 넓혀요. 잊을 듯할 때 애써 떠올려야 기억이 더 오래 남기 때문이에요.</p>
 <h2>Anki로 가져오기</h2><p>1. Anki 탭에서 <b>.apkg</b> 파일을 저장해요. 앞면은 큰 글자, 뒷면은 나머지 내용이에요.</p><p>2. 저장된 파일을 열어 Anki를 골라요. 안 열리면 Anki의 가져오기에서 골라요.</p><p>3. ‘매일 한자’ 덱이 저절로 생기고 카드가 들어가요.</p><p>글자마다 고정된 번호가 있어서 다시 가져와도 새 카드가 생기지 않고, 하던 복습 일정도 그대로예요.</p>

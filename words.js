@@ -17,9 +17,11 @@ const split=(w,x)=>{if(FIX[w.j])return FIX[w.j].split('|');const cs=[...w.j];
 const tones=(w,x)=>{const seen=[];return[...w.j].map(c=>{if(c==x.k||c==x.jp)return 0;let i=seen.indexOf(c);if(i<0)i=seen.push(c)-1;return i%3+1})};
 // css(색 번호)가 태그에 붙일 속성을 준다: 앱은 class, Anki는 style
 const hue=(s,ns,css)=>{const runs=[];[...s].forEach((c,i)=>{const r=runs.at(-1);if(r&&r[0]==ns[i])r[1]+=c;else runs.push([ns[i],c])});return runs.map(([n,t])=>n==null?t:`<em ${css(n)}>${t}</em>`).join('')};
-const wordHtml=(w,x,css)=>hue(w.j,tones(w,x),css);
-const krHtml=(w,x,css)=>hue(w.kr,tones(w,x),css);
-const eumHtml=(w,x,css)=>{const t=tones(w,x);return hue(w.h,[...w.h].length==t.length?t:[],css)};
+// 한자마다 바로 밑에 한글 음을 놓는다. fn(한자 HTML, 음 HTML)이 한 칸을 만든다. 글자 수가 다르면 통째로 한 칸
+const wordHtml=(w,x,fn,css)=>{const t=tones(w,x),j=[...w.j],h=[...w.h];
+ return j.length==h.length?j.map((c,i)=>fn(hue(c,[t[i]],css),hue(h[i],[t[i]],css))).join(''):fn(hue(w.j,t,css),w.h)};
+// 작은 가나(っ, ょ)에 테두리를 둘러 큰 가나(つ, よ)와 구분한다
+const small=(html,css)=>html.replace(/[っゃゅょッャュョ]/g,c=>`<span ${css}>${c}</span>`);
 // 가나를 소리 나는 덩어리로 끊는다: [가나, 로마자, 표시, 시작 위치]. 예: がっこう → が ga | っ k 멈춤 | こう kō 길게
 // cut: 글자가 바뀌는 위치. 장음은 한 글자의 읽기 안에서만 생긴다. 場合(ば|あい)는 baai, 思う(おも|う)는 omou로 끊어 읽는다.
 const LONG={a:'あ',i:'い',u:'う',e:'いえ',o:'うお'},BAR={a:'ā',i:'ī',u:'ū',e:'ē',o:'ō'};
