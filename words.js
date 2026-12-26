@@ -7,7 +7,7 @@ const READ={};
   const out=new Set();for(const b of base){const s=[b];if(V1.includes(b[0]))s.push(V2[V1.indexOf(b[0])]+b.slice(1));if(H.includes(b[0]))s.push(P1[H.indexOf(b[0])]+b.slice(1));for(const y of s){out.add(y);if(y.length>1&&'つちくき'.includes(y.at(-1)))out.add(y.slice(0,-1)+'っ')}}
   for(const c of[x.k,x.jp])if(c)READ[c]=new Set([...(READ[c]||[]),...out])}}
 // 규칙만으로 정할 수 없는 단어는 직접 나눈다
-const FIX={夫婦:'ふう|ふ',入口:'いり|ぐち',作品:'さく|ひん',弟子:'で|し',今昔:'こん|じゃく',夏至:'げ|し',憤怒:'ふん|ぬ',番組:'ばん|ぐみ',馬鹿:'ば|か',貸出:'かし|だし'};
+const FIX={夫婦:'ふう|ふ',入口:'いり|ぐち',作品:'さく|ひん',弟子:'で|し',今昔:'こん|じゃく',夏至:'げ|し',憤怒:'ふん|ぬ',番組:'ばん|ぐみ',馬鹿:'ば|か',貸出:'かし|だし',建物:'たて|もの',田畑:'た|はた'};
 const splitBy=(cs,y,loose)=>{const res=[];const go=(i,p,a)=>{if(i==cs.length){if(p==y.length)res.push(a);return}const c=cs[i],kn=READ[c];
  for(let n=1;n<=5&&p+n<=y.length;n++){const t=y.slice(p,p+n);if(/^[ゃゅょっん]/.test(t)||/^[ゃゅょ]/.test(y[p+n]||''))continue;if(kn&&!loose(c)?!kn.has(t):n>4)continue;go(i+1,p+n,[...a,t])}};go(0,0,[]);return res};
 // 글자별 읽기 배열. 통째로 읽는 말이면 null

@@ -12,5 +12,5 @@
 
 ## 자료와 사용권
 - 획순(`strokes.js`): [KanjiVG](https://kanjivg.tagaini.net) © Ulrich Apel, CC BY-SA 3.0. SVG에서 획 경로만 뽑아 썼고, 같은 사용권을 따릅니다. 앱 아이콘과 내보낸 Anki 카드의 획순도 여기서 나왔습니다.
-- 글꼴(`fonts/`): Noto Serif KR, Noto Serif JP의 일부 글자, SIL Open Font License 1.1
+- 글꼴(`fonts/`): Noto Serif KR, JP, SC의 일부 글자, SIL Open Font License 1.1
 - `vendor/`: sql.js (MIT), JSZip (MIT 또는 GPLv3)

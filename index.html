@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Radix">
-<link rel="stylesheet" href="fonts/fonts.css?v=15">
+<link rel="stylesheet" href="fonts/fonts.css?v=16">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#161312);--ink:light-dark(#171412,#f5efec);--sub:light-dark(#635955,#b9aba5);--red:light-dark(#c4261d,#ff7a6b);--grid:light-dark(#efaaa3,#713a34);--say:light-dark(#efefef,#2b2928);--line:light-dark(#d9d6d5,#45403e);--on:light-dark(#fff,#1d0b08)}
 *{box-sizing:border-box;min-width:0}
@@ -68,10 +68,10 @@ nav div{max-width:528px;margin:auto;display:flex;gap:8px}nav button{flex:1}
 </style></head><body>
 <main id="app"></main>
 <nav aria-label="메뉴"><div><button id="t-feed">이어서</button><button id="t-all">전체</button><button id="t-anki">Anki</button><button id="t-help" aria-label="도움말">?</button></div></nav>
-<script src="data.js?v=15"></script>
-<script src="words.js?v=15"></script>
-<script src="strokes.js?v=15"></script>
-<script src="anki.js?v=15"></script>
+<script src="data.js?v=16"></script>
+<script src="words.js?v=16"></script>
+<script src="strokes.js?v=16"></script>
+<script src="anki.js?v=16"></script>
 <script>{
 const $=i=>document.getElementById(i),app=$('app');
 const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -115,7 +115,7 @@ const tint=n=>`class="c${n}"`;
 const yomi=(w,x)=>`<span class="yo">${yomiHtml(w,x,(a,b,m)=>`<span lang="ja"><bdi>${small(a,SK)}</bdi><i lang="en">${b}</i>${m?`<u lang="ko">${m}</u>`:''}</span>`,tint)}</span>`;
 // 글자 하나에 관한 모든 것. 설명글은 여기 두지 않고 도움말(help)에 모은다
 const detail=x=>`<div class="hero"><div class="cell">${big(x,1)}</div><div class="side"><p class="name"><small>${x.g.split(':')[0]}</small>${x.n}${x.jp?` <span class="j" aria-label="일본 글자체 ${x.jp}"><i class="tag">일본</i>${x.jp}</span>`:''}</p>
-${say('음독',x.on)}${x.kun?say('훈독',x.kun):'<small>훈독은 거의 안 써요</small>'}<small id="msg" role="status"></small></div></div>
+${x.on?say('음독',x.on):'<small>음독은 거의 안 써요</small>'}${x.kun?say('훈독',x.kun):'<small>훈독은 거의 안 써요</small>'}<small id="msg" role="status"></small></div></div>
 ${ctl(x)}
 <div class="org">${P[x.k]?`<svg viewBox="-8 -8 116 116" role="img" aria-label="${x.n}의 유래를 나타낸 그림"><path d="${P[x.k]}"/></svg>`:''}<div><p class="eq"><b>${x.ty}</b> ${x.parts.map(([a,b])=>`<span class="k">${a}</span> ${b}`).join(' + ')}</p>${x.st?`<p>${x.st}</p>`:''}</div></div>
 <div>${x.w.map(w=>`<button class="w" data-say="${w.y}"><span><span class="cj">${wordHtml(w,x,(a,b)=>`<span><span class="j">${a}</span><small>${b}</small></span>`,tint)}${w.kr!=w.j?`<span class="kr"><i class="tag">한국</i><span class="k">${w.kr}</span></span>`:''}</span>${w.m?`<small>${w.m}</small>`:''}</span>${yomi(w,x)}</button>`).join('')}</div>`;
